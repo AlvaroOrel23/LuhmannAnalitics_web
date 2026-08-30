@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+@theme {
+  --color-luhmann-azul: #061C6D;
+  --color-luhmann-roja: #7B0003;
+  --color-luhmann-gris: #DBDBDB;
+}
+
+@layer components {
+  .enlace-nav {
+    @apply block px-3.5 py-2 text-base font-semibold text-luhmann-azul transition-colors hover:bg-luhmann-azul hover:text-white rounded;
+  }
+}
+
+
+
+@theme {
+  --font-primary: "Libre Baskerville", serif;
+  --font-secondary: "Montserrat", sans-serif;
+}

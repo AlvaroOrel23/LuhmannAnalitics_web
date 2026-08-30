@@ -1,0 +1,12 @@
+from flask import Flask 
+from config import Config
+from app.interfaces.web_routes import main_bp
+
+def create_app():
+    app = Flask(__name__, template_folder='infraestructure/templates',
+                 static_folder='infraestructure/static')
+    
+    app.config.from_object(Config)
+    app.register_blueprint(main_bp)
+
+    return app
