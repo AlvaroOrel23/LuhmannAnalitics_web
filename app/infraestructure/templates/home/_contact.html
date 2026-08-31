@@ -1,0 +1,54 @@
+{% block contact %}
+<!-- ============ CONTACTO ============ -->
+<section id="contacto" class="w-full bg-luhmann-azul py-20 text-white md:py-28">
+  <div class="mx-auto max-w-4xl px-6 text-center md:px-10">
+    <!-- Elemento editorial superior -->
+    <p
+      class="font-display mb-4 text-[13px] font-semibold tracking-[0.15em] text-slate-300 uppercase"
+    >
+      Canal Directo
+    </p>
+
+    <h2
+      class="font-display mb-6 text-[2.5rem] leading-tight font-bold tracking-tight text-white md:text-[3.2rem]"
+    >
+      Inicia tu consulta con nuestros analistas
+    </h2>
+
+    <p
+      class="mx-auto mb-10 max-w-2xl text-[17px] leading-relaxed text-slate-200"
+    >
+      Conversemos sobre tus necesidades de investigación específicas. Toda
+      consulta se maneja bajo estrictos estándares de confidencialidad
+      profesional.
+    </p>
+
+    <!-- Botón de redirección con HTMX integrado -->
+    <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <a
+        href="#"
+        hx-get="{{ url_for('main.contacto') }}"
+        hx-target="#contenedor-dinamico"
+        hx-select="#contenedor-dinamico"
+        hx-push-url="true"
+        class="group inline-flex items-center bg-luhmann-roja px-8 py-4 text-[16px] font-medium text-white shadow-xl transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-700"
+      >
+        Ir a la sección de contacto
+        <svg
+          class="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M14 5l7 7m0 0l-7 7m7-7H3"
+          />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock contact %}

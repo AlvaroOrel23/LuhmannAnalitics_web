@@ -1,0 +1,231 @@
+{% block blog %}
+<!-- ============ PUBLICACIONES ============ -->
+<section class="w-full bg-white py-16 md:py-24">
+  <div class="mx-auto max-w-6xl px-6 md:px-10">
+    <!-- Encabezado con línea de anclaje editorial -->
+    <div
+      class="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end"
+    >
+      <div class="border-l-4 border-luhmann-roja pl-6 md:pl-8">
+        <p
+          class="font-display mb-2 text-[13px] font-semibold tracking-[0.15em] text-slate-500 uppercase"
+        >
+          Divulgación Técnica
+        </p>
+        <h2
+          class="font-display text-[2.4rem] leading-tight font-bold tracking-tight text-slate-900 md:text-[2.8rem]"
+        >
+          Publicaciones
+        </h2>
+        <p class="mt-2 text-[16px] text-slate-600">
+          Perspectivas expertas sobre el panorama de mercado en evolución.
+        </p>
+      </div>
+      <a
+        href="#"
+        class="hidden pl-6 text-[15px] font-semibold text-slate-900 transition-colors hover:text-luhmann-roja md:inline md:pl-0"
+      >
+        Ver todos los reportes &rarr;
+      </a>
+    </div>
+
+    <!-- Cuadrícula de Artículos con micro-interacciones -->
+    <div class="grid gap-8 md:grid-cols-3">
+      <!-- Artículo 1 -->
+      <article
+        class="group relative flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-luhmann-roja hover:shadow-xl"
+      >
+        <div
+          class="flex h-36 items-center justify-center border-b border-slate-100 bg-slate-50 transition-colors group-hover:bg-slate-100/60"
+        >
+          <svg
+            class="transition-transform duration-500 group-hover:scale-110"
+            width="60"
+            height="60"
+            viewBox="0 0 60 60"
+            fill="none"
+          >
+            <circle
+              cx="18"
+              cy="42"
+              r="4"
+              class="fill-slate-700 transition-colors group-hover:fill-luhmann-roja"
+            />
+            <circle cx="34" cy="20" r="4" class="fill-luhmann-roja" />
+            <circle
+              cx="48"
+              cy="34"
+              r="4"
+              class="fill-slate-700 transition-colors group-hover:fill-luhmann-roja"
+            />
+            <line
+              x1="18"
+              y1="42"
+              x2="34"
+              y2="20"
+              stroke="#cbd5e1"
+              stroke-width="1.5"
+            />
+            <line
+              x1="34"
+              y1="20"
+              x2="48"
+              y2="34"
+              stroke="#cbd5e1"
+              stroke-width="1.5"
+            />
+          </svg>
+        </div>
+        <div class="flex flex-1 flex-col justify-between p-6 md:p-8">
+          <div>
+            <p
+              class="mb-3 text-[12px] font-semibold tracking-wider text-slate-500 uppercase"
+            >
+              Reporte sectorial
+            </p>
+            <h3
+              class="font-display mb-3 text-[1.2rem] font-semibold text-slate-900 transition-colors group-hover:text-luhmann-roja"
+            >
+              El futuro de la IA en analítica predictiva
+            </h3>
+            <p class="text-[14.5px] leading-relaxed text-slate-600">
+              Una mirada interna a cómo el machine learning mejora la precisión
+              de los pronósticos de mercado a 5 años.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Artículo 2 -->
+      <article
+        class="group relative flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-luhmann-roja hover:shadow-xl"
+      >
+        <div
+          class="flex h-36 items-center justify-center border-b border-slate-100 bg-slate-50 transition-colors group-hover:bg-slate-100/60"
+        >
+          <svg
+            class="transition-transform duration-500 group-hover:scale-110"
+            width="60"
+            height="60"
+            viewBox="0 0 60 60"
+            fill="none"
+          >
+            <circle
+              cx="15"
+              cy="20"
+              r="4"
+              class="fill-slate-700 transition-colors group-hover:fill-luhmann-roja"
+            />
+            <circle cx="30" cy="40" r="4" class="fill-luhmann-roja" />
+            <circle
+              cx="45"
+              cy="18"
+              r="4"
+              class="fill-slate-700 transition-colors group-hover:fill-luhmann-roja"
+            />
+            <line
+              x1="15"
+              y1="20"
+              x2="30"
+              y2="40"
+              stroke="#cbd5e1"
+              stroke-width="1.5"
+            />
+            <line
+              x1="30"
+              y1="40"
+              x2="45"
+              y2="18"
+              stroke="#cbd5e1"
+              stroke-width="1.5"
+            />
+          </svg>
+        </div>
+        <div class="flex flex-1 flex-col justify-between p-6 md:p-8">
+          <div>
+            <p
+              class="mb-3 text-[12px] font-semibold tracking-wider text-slate-500 uppercase"
+            >
+              Estudio de mercado
+            </p>
+            <h3
+              class="font-display mb-3 text-[1.2rem] font-semibold text-slate-900 transition-colors group-hover:text-luhmann-roja"
+            >
+              Resiliencia de cadenas de suministro globales
+            </h3>
+            <p class="text-[14.5px] leading-relaxed text-slate-600">
+              Identificamos vulnerabilidades estructurales en la logística
+              internacional mediante modelado basado en datos.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Artículo 3 -->
+      <article
+        class="group relative flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-luhmann-roja hover:shadow-xl"
+      >
+        <div
+          class="flex h-36 items-center justify-center border-b border-slate-100 bg-slate-50 transition-colors group-hover:bg-slate-100/60"
+        >
+          <svg
+            class="transition-transform duration-500 group-hover:scale-110"
+            width="60"
+            height="60"
+            viewBox="0 0 60 60"
+            fill="none"
+          >
+            <circle
+              cx="20"
+              cy="15"
+              r="4"
+              class="fill-slate-700 transition-colors group-hover:fill-luhmann-roja"
+            />
+            <circle cx="44" cy="30" r="4" class="fill-luhmann-roja" />
+            <circle
+              cx="20"
+              cy="45"
+              r="4"
+              class="fill-slate-700 transition-colors group-hover:fill-luhmann-roja"
+            />
+            <line
+              x1="20"
+              y1="15"
+              x2="44"
+              y2="30"
+              stroke="#cbd5e1"
+              stroke-width="1.5"
+            />
+            <line
+              x1="44"
+              y1="30"
+              x2="20"
+              y2="45"
+              stroke="#cbd5e1"
+              stroke-width="1.5"
+            />
+          </svg>
+        </div>
+        <div class="flex flex-1 flex-col justify-between p-6 md:p-8">
+          <div>
+            <p
+              class="mb-3 text-[12px] font-semibold tracking-wider text-slate-500 uppercase"
+            >
+              Caso de estudio
+            </p>
+            <h3
+              class="font-display mb-3 text-[1.2rem] font-semibold text-slate-900 transition-colors group-hover:text-luhmann-roja"
+            >
+              Mitigación de riesgo en mercados emergentes
+            </h3>
+            <p class="text-[14.5px] leading-relaxed text-slate-600">
+              Cómo nuestro índice de riesgo propio ayudó a una empresa Fortune
+              500 a navegar regiones de alta volatilidad.
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+{% endblock blog %}
