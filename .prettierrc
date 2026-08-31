@@ -1,0 +1,7 @@
+{
+  "plugins": ["prettier-plugin-tailwindcss"],
+  "tailwindStylesheet": "./app/infraestructure/static/Style/input.css",
+  "tabWidth": 2,
+  "semi": true,
+  "singleQuote": false
+}

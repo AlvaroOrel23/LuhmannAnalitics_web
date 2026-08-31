@@ -1,77 +1,189 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Luhmann Analytics</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='Style/style.css') }}">
-</head>
-<body>
-    <header class="bg-white p-3 shadow-md">
-    <nav class="relative flex items-center  justify-between">
-        <a href="#" class="flex items-center gap-2 md:gap-3 min-w-0 text-luhmann-azul">
-            <img src="../static/images/logo_luhmann.png" alt="Logo" class="h-10 md:h-20 w-auto shrink-0">
-            <span class="text-base sm:text-xl md:text-2xl font-extrabold tracking-tight truncate">
-                Luhmann Analytics
-            </span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Luhmann Analytics{% endblock %}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='Style/style.css') }}"
+    />
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    {% block head %} {% endblock %}
+  </head>
+  <body>
+    <header class="bg-luhmann-azul p-3 shadow-md">
+      <nav class="relative flex items-center justify-between">
+        <a
+          href="{{ url_for('main.index') }}"
+          class="flex min-w-0 items-center gap-2 text-white md:gap-3"
+        >
+          <img
+            src="../static/images/logo_luhmann_color_negativo.png"
+            alt="Logo"
+            class="h-10 w-auto shrink-0 md:h-20"
+          />
+          <span
+            class="truncate text-base font-extrabold tracking-tight sm:text-xl md:text-2xl"
+          >
+            Luhmann Analytics
+            <p class="text-center font-secondary text-xs">
+              Comunicación y Estrategia
+            </p>
+          </span>
         </a>
-        <button id="menu-btn" class="block md:hidden p-2 text-luhmann-azul focus:outline-none">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-            </svg>
+
+        <!-- Icono de menú hamburguesa -->
+        <button
+          id="menu-btn"
+          class="block p-2 text-white focus:outline-none md:hidden"
+        >
+          <svg
+            class="h-8 w-8"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16m-7 6h7"
+            ></path>
+          </svg>
         </button>
-        <ul id="menu-lista" class="hidden absolute top-full left-0 w-full bg-white flex-col items-center gap-4 py-4 shadow-md md:static md:flex md:flex-row md:w-auto md:py-0 md:shadow-none">
-            <li><a href="#" class="enlace-nav">Nosotros</a></li>
-            <li><a href="#" class="enlace-nav">Servicios</a></li>
-            <li><a href="#" class="enlace-nav">Publicaciones</a></li>
-            <li><a href="#" class="enlace-nav">Contacto</a></li>
+
+        <!-- Fondo del menú móvil cambiado a azul y texto general a blanco -->
+        <ul
+          id="menu-lista"
+          class="absolute top-full left-0 hidden w-full flex-col items-center gap-4 bg-luhmann-azul py-4 text-white shadow-md md:static md:flex md:w-auto md:flex-row md:py-0 md:shadow-none"
+        >
+          <li>
+            <a
+              href="#"
+              hx-get="{{ url_for('main.nosotros') }}"
+              hx-target="#contenedor-dinamico"
+              hx-select="#contenedor-dinamico"
+              hx-push-url="true"
+              class="enlace-nav text-white hover:text-white border-b-2 border-transparent pb-1 transition-colors hover:border-luhmann-roja"
+            >
+              Nosotros
+            </a>
+          </li>
+          <li>
+            <a
+              href="#"
+              hx-get="{{ url_for('main.servicios') }}"
+              hx-target="#contenedor-dinamico"
+              hx-select="#contenedor-dinamico"
+              hx-push-url="true"
+              class="enlace-nav text-white hover:text-white border-b-2 border-transparent pb-1 transition-colors hover:border-luhmann-roja"
+            >
+              Servicios
+            </a>
+          </li>
+          <li>
+            <a
+              href="#"
+              hx-get="{{ url_for('main.publicaciones') }}"
+              hx-target="#contenedor-dinamico"
+              hx-select="#contenedor-dinamico"
+              hx-push-url="true"
+              class="enlace-nav text-white hover:text-white border-b-2 border-transparent pb-1 transition-colors hover:border-luhmann-roja"
+            >
+              Publicaciones
+            </a>
+          </li>
+          <li>
+            <a
+              href="#"
+              hx-get="{{ url_for('main.contacto') }}"
+              hx-target="#contenedor-dinamico"
+              hx-select="#contenedor-dinamico"
+              hx-push-url="true"
+              class="enlace-nav text-white hover:text-white border-b-2 border-transparent pb-1 transition-colors hover:border-luhmann-roja"
+            >
+              Contacto
+            </a>
+          </li>
         </ul>
-    </nav>
-</header>
-<main>
-{% block content %}
+      </nav>
+    </header>
+    <main id="contenedor-dinamico">{% block content %} {% endblock %}</main>
+    <footer class="bg-[#002060] px-6 py-10 text-white">
+      <div
+        class="mx-auto grid max-w-6xl grid-cols-1 gap-8 text-center sm:grid-cols-2 md:grid-cols-4"
+      >
+        <div class="flex flex-col items-center">
+          <img
+            src="../static/images/logo_luhmann_color_negativo.png"
+            alt="Luhmann Analytics"
+            class="mb-3 w-32"
+          />
+          <p class="font-primary text-sm text-gray-300">
+            Soluciones avanzadas de análisis y datos.
+          </p>
+        </div>
 
-{% endblock %}
-</main> 
-<footer class="bg-[#002060] text-white px-6 py-10">
-  <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 text-center">
-    
-    <div class="flex flex-col items-center">
-      <img src="../static/images/logo_luhmann_color_negativo.png" alt="Luhmann Analytics" class="w-32 mb-3">
-      <p class="text-sm text-gray-300 font-primary">Soluciones avanzadas de análisis y datos.</p>
-    </div>
+        <div class="font-secondary">
+          <h3
+            class="mb-3 border-b border-blue-900 pb-1 text-lg font-semibold tracking-wide sm:border-0"
+          >
+            Enlaces
+          </h3>
+          <ul class="space-y-2 text-sm text-gray-300">
+            <li>
+              <a href="#" class="transition-colors hover:text-white">Inicio</a>
+            </li>
+            <li>
+              <a href="#" class="transition-colors hover:text-white"
+                >Servicios</a
+              >
+            </li>
+            <li>
+              <a href="#" class="transition-colors hover:text-white"
+                >Nosotros</a
+              >
+            </li>
+          </ul>
+        </div>
 
-    <div>
-      <h3 class="text-lg font-semibold mb-3 tracking-wide border-b border-blue-900 pb-1 sm:border-0">Enlaces</h3>
-      <ul class="space-y-2 text-sm text-gray-300">
-        <li><a href="#" class="hover:text-white transition-colors">Inicio</a></li>
-        <li><a href="#" class="hover:text-white transition-colors">Servicios</a></li>
-        <li><a href="#" class="hover:text-white transition-colors">Nosotros</a></li>
-      </ul>
-    </div>
+        <div class="font-secondary">
+          <h3
+            class="mb-3 border-b border-blue-900 pb-1 text-lg font-semibold tracking-wide sm:border-0"
+          >
+            Contáctanos
+          </h3>
+          <ul class="space-y-2 text-sm text-gray-300">
+            <li>
+              <a href="" class="transition-colors hover:text-white"
+                >comunicaciones@luhmann-consultores.com</a
+              >
+            </li>
+            <li>
+              <a href="" class="transition-colors hover:text-white"
+                >+51 932 675 408</a
+              >
+            </li>
+          </ul>
+        </div>
 
-    <div>
-      <h3 class="text-lg font-semibold mb-3 tracking-wide border-b border-blue-900 pb-1 sm:border-0">Contáctanos</h3>
-      <ul class="space-y-2 text-sm text-gray-300">
-        <li><a href="" class="hover:text-white transition-colors">comunicaciones@luhmann-consultores.com</a></li>
-        <li><a href="" class="hover:text-white transition-colors">+51 932 675 408</a></li>
-      </ul>
-    </div>
-
-    <div class="flex flex-col items-center">
-      <h3 class="text-lg font-semibold mb-3 tracking-wide">Síguenos</h3>
-      <div class="flex gap-4">
-        <a href="#" class="hover:opacity-80 transition-opacity">LinkedIn</a>
-        <a href="#" class="hover:opacity-80 transition-opacity">Twitter</a>
+        <div class="flex flex-col items-center font-secondary">
+          <h3 class="mb-3 text-lg font-semibold tracking-wide">Síguenos</h3>
+          <div class="flex gap-4">
+            <a href="#" class="transition-opacity hover:opacity-80">LinkedIn</a>
+            <a href="#" class="transition-opacity hover:opacity-80">Twitter</a>
+          </div>
+        </div>
       </div>
-    </div>
 
-  </div>
-
-  <div class="mt-8 pt-6 border-t border-blue-950 text-center text-xs text-gray-400">
-    &copy; 2026 Luhmann Analytics. Todos los derechos reservados.
-  </div>
-</footer>
-<script src="{{ url_for('static', filename='javascript/index.js') }}"></script>
-</body>
+      <div
+        class="mt-8 border-t border-blue-950 pt-6 text-center text-xs text-gray-400"
+      >
+        &copy; 2026 Luhmann Analytics. Todos los derechos reservados.
+      </div>
+    </footer>
+    <script src="{{ url_for('static', filename='javascript/index.js') }}"></script>
+    {% block scripts %}{% endblock %}
+  </body>
 </html>
