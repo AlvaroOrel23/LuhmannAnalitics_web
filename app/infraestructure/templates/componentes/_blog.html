@@ -1,0 +1,308 @@
+{% block blog %}
+<!-- ============ PUBLICACIONES ============ -->
+<section class="relative w-full overflow-hidden bg-slate-950">
+  <!-- Encabezado -->
+  <div class="absolute top-0 right-0 left-0 z-20">
+    <div
+      class="mx-auto flex max-w-7xl items-start justify-between px-6 py-10 md:px-10 lg:px-16"
+    >
+      <div class="border-l-4 border-luhmann-roja pl-5 md:pl-6">
+        <p
+          class="font-display mb-2 text-[12px] font-semibold tracking-[0.18em] text-slate-300 uppercase"
+        >
+          Divulgación técnica
+        </p>
+
+        <h2
+          class="font-display text-3xl leading-tight font-bold tracking-tight text-white md:text-4xl"
+        >
+          Publicaciones
+        </h2>
+      </div>
+
+      <a
+        href="#"
+        class="hidden rounded-full border border-white/30 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:border-white hover:bg-white hover:text-slate-900 md:inline-flex"
+      >
+        Ver todas las publicaciones
+        <span class="ml-2">&rarr;</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Carrusel -->
+  <div
+    id="publicaciones-carousel"
+    class="relative min-h-[650px] w-full md:min-h-[720px]"
+  >
+    <!-- Slide 1 -->
+    <article
+      class="publication-slide absolute inset-0 opacity-100 transition-opacity duration-700"
+      data-slide="0"
+    >
+      <img
+        src="{{ url_for('static', filename='img/publicaciones/ia-analitica.jpg') }}"
+        alt="Inteligencia artificial y analítica predictiva"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+
+      <!-- Overlay -->
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-slate-950/20"
+      ></div>
+
+      <div
+        class="relative mx-auto flex min-h-[650px] max-w-7xl items-end px-6 pt-48 pb-28 md:min-h-[720px] md:px-10 md:pb-32 lg:px-16"
+      >
+        <div class="max-w-2xl">
+          <p
+            class="mb-4 text-xs font-bold tracking-[0.18em] text-red-300 uppercase"
+          >
+            Reporte sectorial
+          </p>
+
+          <h3
+            class="font-display text-4xl leading-tight font-bold tracking-tight text-white md:text-5xl lg:text-6xl"
+          >
+            El futuro de la IA en analítica predictiva
+          </h3>
+
+          <p
+            class="mt-6 max-w-xl text-base leading-relaxed text-slate-200 md:text-lg"
+          >
+            Una mirada a cómo la inteligencia artificial y el aprendizaje
+            automático están transformando la capacidad de anticipar cambios en
+            los mercados.
+          </p>
+
+          <a
+            href="#"
+            class="mt-8 inline-flex items-center rounded-md bg-luhmann-roja px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-red-800 hover:shadow-lg"
+          >
+            Leer publicación
+            <span class="ml-3 text-lg">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Slide 2 -->
+    <article
+      class="publication-slide pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700"
+      data-slide="1"
+    >
+      <img
+        src="{{ url_for('static', filename='img/publicaciones/cadenas-suministro.jpg') }}"
+        alt="Cadenas de suministro globales"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-slate-950/20"
+      ></div>
+
+      <div
+        class="relative mx-auto flex min-h-[650px] max-w-7xl items-end px-6 pt-48 pb-28 md:min-h-[720px] md:px-10 md:pb-32 lg:px-16"
+      >
+        <div class="max-w-2xl">
+          <p
+            class="mb-4 text-xs font-bold tracking-[0.18em] text-red-300 uppercase"
+          >
+            Estudio de mercado
+          </p>
+
+          <h3
+            class="font-display text-4xl leading-tight font-bold tracking-tight text-white md:text-5xl lg:text-6xl"
+          >
+            Resiliencia de las cadenas de suministro globales
+          </h3>
+
+          <p
+            class="mt-6 max-w-xl text-base leading-relaxed text-slate-200 md:text-lg"
+          >
+            Identificamos las principales vulnerabilidades estructurales de la
+            logística internacional mediante análisis basado en datos.
+          </p>
+
+          <a
+            href="#"
+            class="mt-8 inline-flex items-center rounded-md bg-luhmann-roja px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-red-800 hover:shadow-lg"
+          >
+            Leer publicación
+            <span class="ml-3 text-lg">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Slide 3 -->
+    <article
+      class="publication-slide pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700"
+      data-slide="2"
+    >
+      <img
+        src="{{ url_for('static', filename='img/publicaciones/riesgo-mercados.jpg') }}"
+        alt="Riesgo en mercados emergentes"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-slate-950/20"
+      ></div>
+
+      <div
+        class="relative mx-auto flex min-h-[650px] max-w-7xl items-end px-6 pt-48 pb-28 md:min-h-[720px] md:px-10 md:pb-32 lg:px-16"
+      >
+        <div class="max-w-2xl">
+          <p
+            class="mb-4 text-xs font-bold tracking-[0.18em] text-red-300 uppercase"
+          >
+            Caso de estudio
+          </p>
+
+          <h3
+            class="font-display text-4xl leading-tight font-bold tracking-tight text-white md:text-5xl lg:text-6xl"
+          >
+            Mitigación de riesgo en mercados emergentes
+          </h3>
+
+          <p
+            class="mt-6 max-w-xl text-base leading-relaxed text-slate-200 md:text-lg"
+          >
+            Cómo el análisis sistemático de información permite identificar
+            riesgos y oportunidades en contextos caracterizados por alta
+            incertidumbre.
+          </p>
+
+          <a
+            href="#"
+            class="mt-8 inline-flex items-center rounded-md bg-luhmann-roja px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-red-800 hover:shadow-lg"
+          >
+            Leer publicación
+            <span class="ml-3 text-lg">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Controles -->
+    <div
+      class="absolute right-6 bottom-10 left-6 z-20 mx-auto flex max-w-7xl items-center justify-between md:right-10 md:left-10 lg:px-0"
+    >
+      <!-- Indicadores -->
+      <div class="flex items-center gap-3">
+        <button
+          class="carousel-dot h-1.5 w-10 rounded-full bg-white transition-all duration-300"
+          data-slide-to="0"
+          aria-label="Ir a publicación 1"
+        ></button>
+
+        <button
+          class="carousel-dot h-1.5 w-5 rounded-full bg-white/40 transition-all duration-300"
+          data-slide-to="1"
+          aria-label="Ir a publicación 2"
+        ></button>
+
+        <button
+          class="carousel-dot h-1.5 w-5 rounded-full bg-white/40 transition-all duration-300"
+          data-slide-to="2"
+          aria-label="Ir a publicación 3"
+        ></button>
+      </div>
+
+      <!-- Flechas -->
+      <div class="flex gap-2">
+        <button
+          id="carousel-prev"
+          class="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-xl text-white transition-all hover:border-white hover:bg-white hover:text-slate-900"
+          aria-label="Publicación anterior"
+        >
+          &larr;
+        </button>
+
+        <button
+          id="carousel-next"
+          class="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-xl text-white transition-all hover:border-white hover:bg-white hover:text-slate-900"
+          aria-label="Siguiente publicación"
+        >
+          &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CARRUSEL JS ============ -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const slides = document.querySelectorAll(".publication-slide");
+    const dots = document.querySelectorAll(".carousel-dot");
+    const prevButton = document.getElementById("carousel-prev");
+    const nextButton = document.getElementById("carousel-next");
+
+    let currentSlide = 0;
+    let autoplay;
+
+    function showSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+
+      slides.forEach((slide, i) => {
+        if (i === currentSlide) {
+          slide.classList.remove("opacity-0", "pointer-events-none");
+          slide.classList.add("opacity-100");
+        } else {
+          slide.classList.remove("opacity-100");
+          slide.classList.add("opacity-0", "pointer-events-none");
+        }
+      });
+
+      dots.forEach((dot, i) => {
+        if (i === currentSlide) {
+          dot.classList.remove("w-5", "bg-white/40");
+          dot.classList.add("w-10", "bg-white");
+        } else {
+          dot.classList.remove("w-10", "bg-white");
+          dot.classList.add("w-5", "bg-white/40");
+        }
+      });
+    }
+
+    function nextSlide() {
+      showSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      showSlide(currentSlide - 1);
+    }
+
+    function startAutoplay() {
+      autoplay = setInterval(nextSlide, 7000);
+    }
+
+    function resetAutoplay() {
+      clearInterval(autoplay);
+      startAutoplay();
+    }
+
+    nextButton.addEventListener("click", () => {
+      nextSlide();
+      resetAutoplay();
+    });
+
+    prevButton.addEventListener("click", () => {
+      prevSlide();
+      resetAutoplay();
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        showSlide(Number(dot.dataset.slideTo));
+        resetAutoplay();
+      });
+    });
+
+    showSlide(0);
+    startAutoplay();
+  });
+</script>
+{% endblock blog %} 
