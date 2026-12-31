@@ -1,0 +1,139 @@
+{% macro service_card(number, title, description, url="#", variant="light") %}
+  <article
+    class="group {% if variant == 'dark' %}
+      bg-luhmann-azul border-transparent
+    {% else %}
+      bg-white border
+    {% endif %} relative flex min-h-97.5 flex-col justify-between overflow-hidden rounded-2xl border-slate-200 p-7 text-white shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-xl md:p-8"
+  >
+    <!-- Línea de acento -->
+    <div
+      class="absolute top-0 right-0 left-0 h-1 bg-luhmann-roja transition-all duration-500 group-hover:h-2 group-hover:bg-luhmann-roja"
+    ></div>
+
+    <!-- ============================================
+       DECORACIÓN
+  ============================================= -->
+
+    {% if variant == 'light' %}
+      <!-- Decoración numérica -->
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-5 -bottom-10 font-serif text-[170px] leading-none font-bold text-slate-100 transition-transform duration-700 group-hover:-translate-y-3 group-hover:text-[#7B0003]/6"
+      >
+        {{ number }}
+      </span>
+    {% elif variant == 'dark' %}
+      <!-- Círculos decorativos -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-20 -bottom-20 h-64 w-64 rounded-full border border-white/10 transition-transform duration-700 group-hover:scale-110"
+      ></div>
+
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-8 -bottom-8 h-40 w-40 rounded-full border border-white/10"
+      ></div>
+    {% elif variant == 'chart' %}
+      <!-- Decoración gráfica -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute right-0 bottom-0 h-32 w-32 opacity-40 transition-transform duration-700 group-hover:scale-110"
+      >
+        <div
+          class="absolute right-5 bottom-5 h-16 w-1 rounded-full bg-luhmann-azul/10"
+        ></div>
+
+        <div
+          class="absolute right-11 bottom-5 h-24 w-1 rounded-full bg-luhmann-azul/10"
+        ></div>
+
+        <div
+          class="absolute right-17 bottom-5 h-10 w-1 rounded-full bg-luhmann-azul/20"
+        ></div>
+      </div>
+    {% endif %}
+
+    <!-- ============================================
+       CONTENIDO
+  ============================================= -->
+
+    <div class="relative z-10">
+      <!-- Número + botón -->
+      <div class="mb-12 flex items-center justify-between">
+        <span class="text-xs font-bold tracking-[0.2em] text-luhmann-roja">
+          {{ number }}
+        </span>
+
+        <span
+          class="{% if variant == 'dark' %}
+            bg-white/10 text-white
+          {% else %}
+            bg-gray-500/5 text-luhmann-azul
+          {% endif %} flex h-11 w-11 items-center justify-center rounded-full text-lg transition-all duration-300 group-hover:bg-luhmann-roja group-hover:text-white"
+        >
+          <svg
+            class="h-4 w-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              d="M5 12h14m-6-6 6 6-6 6"
+            />
+          </svg>
+        </span>
+      </div>
+
+      <!-- Título -->
+      <h3
+        class="{% if variant == 'dark' %}text-white{% else %}text-slate-950{% endif %} text-2xl font-semibold tracking-tight md:text-[1.65rem]"
+      >
+        {{ title }}
+      </h3>
+
+      <!-- Descripción -->
+      <p
+        class="{% if variant == 'dark' %}text-blue-100/90{% else %}text-slate-600{% endif %} mt-4 max-w-sm text-sm leading-7"
+      >
+        {{ description }}
+      </p>
+    </div>
+
+    <!-- ============================================
+       CTA
+  ============================================= -->
+
+    <div class="relative z-10 mt-10">
+      <a
+        href="{{ url }}"
+        class="{% if variant == 'dark' %}
+          text-white bg-luhmann-azul border-white
+        {% else %}
+          text-luhmann-azul bg-white
+        {% endif %} inline-flex items-center justify-center gap-2 rounded-lg border border-blue-900 px-5 py-2.5 text-xs font-bold tracking-[0.08em] uppercase shadow-md transition-colors duration-300 active:scale-95 md:border-0 md:p-0 md:shadow-none md:group-hover:text-luhmann-roja"
+      >
+        Conocer servicio
+
+        <svg
+          class="h-4 w-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.8"
+            d="M5 12h14m-6-6 6 6-6 6"
+          />
+        </svg>
+      </a>
+    </div>
+  </article>
+{% endmacro %}

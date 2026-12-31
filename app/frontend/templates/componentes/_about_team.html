@@ -1,0 +1,133 @@
+{% from "macros/_team_about.html" import team_card %}
+
+<!-- ============================================================
+     NUESTRO EQUIPO
+============================================================ -->
+
+<section id="equipo" class="bg-white py-20 sm:py-24">
+  <div class="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+    <div class="max-w-3xl">
+      <p
+        class="font-sans-custom text-xs font-semibold tracking-[0.25em] text-[#7B0003] uppercase"
+      >
+        NUESTRO EQUIPO
+      </p>
+
+      <h2
+        class="font-serif-custom mt-4 text-3xl leading-tight text-slate-900 sm:text-4xl lg:text-5xl"
+      >
+        Profesionales con experiencia,
+
+        <span class="text-luhmann-azul"> comprometidos con el cambio. </span>
+      </h2>
+
+      <p
+        class="font-sans-custom mt-6 max-w-2xl text-base leading-7 text-slate-600"
+      >
+        Combinamos distintas perspectivas profesionales para comprender
+        problemas complejos desde los datos, la investigación y el conocimiento
+        de las personas.
+      </p>
+    </div>
+
+    <!-- ====================================================
+             SOCIOS
+        ===================================================== -->
+
+    <div class="mt-14">
+      <div class="mb-6 flex items-center gap-4">
+        <span
+          class="font-sans-custom text-[10px] font-semibold tracking-[0.25em] text-slate-400 uppercase"
+        >
+          SOCIOS
+        </span>
+
+        <div class="h-px flex-1 bg-slate-200"></div>
+      </div>
+
+      <!-- Grid de 4 columnas-->
+
+      <div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Alvaro -->
+        {{
+          team_card( nombre="Alvaro Giraldo", cargo="Gerente General", imagen=
+          url_for('static',
+          filename='images/alvaro_perfil_luhmann_sin_fondo.png'),
+          descripcion="Politólogo (UNT) especializado en Data Science. Aplico
+          análisis avanzado (R, Python, SPSS, Excel) en estrategias de
+          participación ciudadana, relaciones comunitarias y campañas electorales
+          para transformar datos sociopolíticos en decisiones efectivas.",
+          color="red", grid_class="lg:col-start-2" )
+        }}
+
+        <!-- Manuel -->
+        {{
+          team_card( nombre="Manuel Sanchez", cargo="Comunicación estratégica",
+          imagen=url_for('static',
+          filename='images/manuel_perfil_luhmann_sin_fondo.png'), alt="Sofía
+          Ramírez", descripcion="Profesional orientada al diseño de estrategias,
+          comunicación institucional y desarrollo de proyectos. Integra análisis,
+          planificación y comunicación para transformar ideas en acciones.",
+          color="blue", grid_class="lg:col-start-3" )
+        }}
+      </div>
+    </div>
+
+    <!-- ====================================================
+             COLABORADORES
+        ===================================================== -->
+
+    <div class="mt-14">
+      <div class="mb-6 flex items-center gap-4">
+        <span
+          class="font-sans-custom text-[10px] font-semibold tracking-[0.25em] text-slate-400 uppercase"
+        >
+          COLABORADORES
+        </span>
+
+        <div class="h-px flex-1 bg-slate-200"></div>
+      </div>
+      
+      <div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Aaron -->
+        {{
+          team_card( nombre="Aaron Lopez", cargo="Comunicador Social",
+          imagen=url_for('static',
+          filename='images/aaron_lopez_colaborador_sin_fondo.png'), alt="Álvaro
+          Giraldo", descripcion="Investigación, análisis de datos y generación de
+          evidencia para fortalecer la toma de decisiones y el diseño de
+          estrategias.", color="blue" )
+        }}
+
+        <!-- Gianella -->
+        {{
+          team_card( nombre="Gianella Laureano", cargo="Investigación social",
+          imagen=url_for('static',
+          filename='images/gianella_laureano_sin_fondo.png'), alt="María Sánchez",
+          descripcion="Investigación cualitativa, análisis social y comprensión de
+          dinámicas comunitarias para generar conocimiento útil para la toma de
+          decisiones.", color="red" )
+        }}
+
+        <!-- Frank -->
+        {{
+          team_card( nombre="Frank Casas", cargo="Estrategia",
+          imagen=url_for('static',
+          filename='images/frank_casas_colaborador_Sin_fondo.png'), alt="Diego
+          Torres", descripcion="Estrategia, comunicación y diseño de soluciones
+          orientadas a organizaciones y territorios.", color="blue" )
+        }}
+
+        <!-- Manuel -->
+        {{
+          team_card( nombre="Manuel Sanchez", cargo="Relaciones y territorio",
+          imagen= url_for('static',
+          filename='images/manuel_perfil_luhmann_sin_fondo.png'),
+          alt="Valeria Mendoza", descripcion="Relaciones comunitarias, diálogo y
+          articulación entre organizaciones y actores territoriales.", color="red"
+          )
+        }}
+      </div>
+    </div>
+  </div>
+</section>

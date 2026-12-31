@@ -1,0 +1,92 @@
+{% block team %}
+  {% from "macros/_team_member.html" import team_member %}
+
+  <section id="equipo" class="relative overflow-hidden bg-white py-10 md:py-12">
+    <div class="mx-auto max-w-7xl px-6 md:px-10">
+      <!-- =====================================================
+                 COMPOSICIÓN: TEXTO + ACORDEÓN
+            ====================================================== -->
+
+      <div
+        class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16"
+      >
+        <!-- COLUMNA IZQUIERDA: PRESENTACIÓN -->
+        <div class="lg:col-span-4">
+          <div class="mb-6 flex items-center gap-4">
+            <span class="h-px w-12 bg-luhmann-roja"></span>
+
+            <span
+              class="text-[10px] font-bold tracking-[0.28em] text-luhmann-roja uppercase"
+            >
+              Luhmann Analytics
+            </span>
+          </div>
+
+          <h2
+            class="text-4xl leading-[1.08] font-bold tracking-tight text-slate-900 md:text-5xl"
+          >
+            Personas
+            <span class="block text-slate-400"> detrás </span>
+            <span class="block"> de los datos. </span>
+          </h2>
+
+          <p class="mt-6 max-w-sm text-sm leading-7 text-slate-500">
+            Un equipo que combina análisis, investigación y conocimiento del
+            contexto para transformar información en decisiones.
+          </p>
+
+          <!-- Detalle editorial -->
+          <div
+            class="mt-10 hidden border-l-2 border-luhmann-roja/30 pl-5 lg:block"
+          >
+            <p class="text-xs leading-6 text-slate-400">
+              Ciencia de datos · Investigación · Estrategia
+            </p>
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: ACORDEÓN -->
+        <div class="min-w-0 lg:col-span-8">
+          <div class="team-accordion">
+            {{
+              team_member( index=0, image='images/alvaro_perfil_luhmann.jpeg',
+              name='Alvaro Giraldo', role='Gerente General', description='Ciencia de
+              datos, análisis estratégico y diseño de estudios.', tag='Socio' )
+            }}
+            {{
+              team_member(
+              index=1,
+              image='images/manuel_perfil_luhmann.jpeg',
+              name='Manuel Sanchez', role='Cuentas Estratégicas',
+              description='Gestión de proyectos y relaciones estratégicas en
+              contextos complejos.', tag='Socio' )
+            }}
+            {{
+              team_member(
+              index=2,
+              image='images/aaron_lopez_colaborador.jpeg',
+              name='Aaron Lopez',
+              role='Comunicador Social', description='Estrategia, contenido y
+              posicionamiento digital' )
+            }}
+            {{
+              team_member(
+              index=3,
+              image='images/gianella_laureano.jpeg',
+              name='Gianella Laureano',
+              role='Cuantitativo', description='Análisis estadístico y
+              modelamiento.' )
+            }}
+            {{
+              team_member(
+              index=4,
+              image='images/frank_casas.jpg',
+              name='Frank Casas', role='Territorial / GIS', description='Análisis
+              territorial y visualización espacial.' )
+            }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock team %}

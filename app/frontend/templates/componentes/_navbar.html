@@ -1,0 +1,123 @@
+<!-- Navbar -->
+<header
+  id="navbar"
+  class="sticky top-0 z-50 border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-md transition-all duration-300"
+>
+  <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+    <nav
+      class="relative flex min-h-19 items-center justify-between gap-6"
+      aria-label="Navegación principal"
+    >
+      <!-- Marca -->
+      <a
+        href="{{ url_for('main.index') }}"
+        class="group flex shrink-0 items-center gap-3 rounded-lg py-2"
+        aria-label="Luhmann Analytics — Inicio"
+      >
+        <img
+          src="{{ url_for('static', filename='images/logo_luhmann.png') }}"
+          alt="Luhmann Analytics"
+          class="h-12 w-auto object-contain sm:h-14 md:h-20"
+        />
+
+        <div class="hidden border-l border-slate-200 pl-3 sm:block">
+          <div
+            class="text-base font-bold tracking-tight text-luhmann-azul md:text-lg"
+          >
+            Luhmann Analytics
+          </div>
+
+          <div
+            class="mt-0.5 text-[12px] font-semibold tracking-[0.16em] text-slate-500 uppercase md:text-[0.62rem]"
+          >
+            Comunicación y Estrategia
+          </div>
+        </div>
+      </a>
+
+      <!-- Menú móvil -->
+      <button
+        id="menu-btn"
+        type="button"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 bg-white text-luhmann-azul transition hover:border-slate-300 hover:bg-slate-50 md:hidden"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="menu-lista"
+      >
+        <svg
+          id="menu-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          class="h-5 w-5"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.8"
+            d="M4 6h16M4 12h16M4 18h16"
+          />
+        </svg>
+      </button>
+
+      <!-- Navegación -->
+      <div
+        id="menu-lista"
+        class="absolute top-[calc(100%+1px)] right-0 hidden w-60 rounded-xl border border-slate-200 bg-white px-7 py-8 shadow-md md:static md:mt-0 md:block md:w-auto md:border-0 md:bg-transparent md:p-0 md:shadow-none"
+      >
+        <ul class="flex flex-col gap-1 md:flex-row md:items-center md:gap-1">
+          <li>
+            <a
+              href="#"
+              hx-get="{{ url_for('main.nosotros') }}"
+              hx-target="#contenedor-dinamico"
+              hx-select="#contenedor-dinamico"
+              hx-push-url="true"
+              class="enlace-nav mx-auto flex h-10 w-fit items-center justify-center rounded-none border-b-2 border-transparent px-2 text-sm transition-all duration-200 hover:bg-luhmann-azul hover:text-white md:px-4"
+            >
+              Nosotros
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="#"
+              hx-get="{{ url_for('main.servicios') }}"
+              hx-target="#contenedor-dinamico"
+              hx-select="#contenedor-dinamico"
+              hx-push-url="true"
+              class="enlace-nav mx-auto flex h-10 w-fit items-center justify-center rounded-none border-b-2 border-transparent px-2 text-sm transition-all duration-200 hover:bg-luhmann-azul hover:text-white md:px-4"
+            >
+              Servicios
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="#"
+              hx-get="{{ url_for('main.publicaciones') }}"
+              hx-target="#contenedor-dinamico"
+              hx-select="#contenedor-dinamico"
+              hx-push-url="true"
+              class="enlace-nav mx-auto flex h-10 w-fit items-center justify-center rounded-none border-b-2 border-transparent px-2 text-sm transition-all duration-200 hover:bg-luhmann-azul hover:text-white md:px-4"
+            >
+              Publicaciones
+            </a>
+          </li>
+          <a
+            href="#"
+            hx-get="{{ url_for('main.contacto') }}"
+            hx-target="#contenedor-dinamico"
+            hx-select="#contenedor-dinamico"
+            hx-push-url="true"
+            class="inline-flex min-h-15 items-center justify-center rounded-xl bg-luhmann-azul text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-1.5 hover:shadow-md md:-mt-1 md:min-h-10 md:px-5"
+          >
+            Contacto
+          </a>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>

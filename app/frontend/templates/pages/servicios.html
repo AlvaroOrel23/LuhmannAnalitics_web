@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+{% from 'macros/_service.html' import section_header, feature_block %}
+
+{% block content %}
+  {% include 'componentes/_service_hero.html' %}
+
+  <!-- BUCLE DE CATEGORÍAS -->
+  {% for categoria in categorias %}
+    <section
+      id="{{ categoria.slug_html }}"
+      class="{{ 'bg-slate-50 border-t border-gray-200' if loop.index % 2 == 0 else 'bg-white shadow-md' }} overflow-hidden py-24"
+    >
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        {{
+          section_header(
+            title=categoria.titulo_header,
+            description=categoria.descripcion_header
+          )
+        }}
+
+        {% for servicio in categoria.servicios %}
+
+          {{
+            feature_block(
+              number='%02d' % loop.index,
+              title=servicio.titulo,
+              description=servicio.descripcion,
+              bullets=servicio.bullets,
+              bg_image=servicio.bg_image,
+              position='left' if loop.index % 2 == 0 else 'right',
+              mostrar_boton=servicio.mostrar_boton
+            )
+          }}
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+{% endblock %}

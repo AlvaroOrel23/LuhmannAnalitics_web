@@ -1,0 +1,43 @@
+{% extends 'layout.html' %}
+{% block content %}
+  <!-- Importaciones de Macros -->
+  {% from "Macros/_publication_item.html" import article_card %}
+  {% from "Macros/_pagination.html" import pagination_bar %}
+
+  <section id="publicaciones" class="bg-white">
+    <!-- CABECERA -->
+    {% include 'componentes/_publications_header.html' %}
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="mx-auto max-w-6xl px-6 py-14 lg:px-10">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_260px]">
+        <!-- LISTADO DE PUBLICACIONES -->
+        <main>
+          {% for pub in publicaciones %}
+            {{
+              article_card(
+                url=url_for('main.leer_publicacion', slug=pub.slug),
+                img_src=pub.imagen_portada,
+                img_alt=pub.titulo,
+                category="General",
+                title=pub.titulo,
+                publish_date=pub.fecha_creacion.strftime('%d/%m/%Y'),
+                description=pub.resumen
+              )
+            }}
+          {% else %}
+            <div class="py-10 text-center text-gray-500">
+              <p>Aún no hay publicaciones disponibles.</p>
+            </div>
+          {% endfor %}
+
+          <!-- PAGINACIÓN -->
+          {{ pagination_bar() }}
+        </main>
+
+        <!-- SIDEBAR -->
+        {% include 'componentes/_publications_sidebar.html' %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

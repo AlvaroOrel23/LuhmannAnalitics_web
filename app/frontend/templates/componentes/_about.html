@@ -1,0 +1,289 @@
+{% block about %}
+  <section
+    id="nosotros"
+    class="relative w-full overflow-hidden bg-white py-20 text-slate-900 md:py-25"
+  >
+    <!-- =====================================================
+        DECORACIÓN DE FONDO: ARCO LATERAL
+        ===================================================== -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute top-20 -left-44 h-[510px] w-[510px] rounded-full border-[24px] border-[#f7e9e9] opacity-80 md:-left-64 md:h-[620px] md:w-[620px]"
+    ></div>
+
+    <div class="relative z-10 mx-auto max-w-6xl px-6">
+      <!-- =====================================================
+          ENCABEZADO
+          ===================================================== -->
+      <div
+        class="relative mb-16 flex flex-col items-start justify-between gap-6 md:mb-24 md:flex-row md:items-center"
+      >
+        <!-- Línea de acento + título -->
+        <div class="flex w-full items-center gap-6 md:w-auto md:gap-10">
+          <span
+            class="hidden h-0.5 w-16 shrink-0 bg-luhmann-roja/70 md:block"
+          ></span>
+
+          <div class="w-full">
+            <span
+              class="mb-3 block text-xs font-bold tracking-[0.25em] text-luhmann-roja uppercase"
+            >
+              Sobre Luhmann Analytics
+            </span>
+
+            <h2
+              class="font-serif text-3xl leading-[1.15] font-semibold tracking-tight text-slate-950 md:text-5xl lg:text-[3.15rem]"
+            >
+              Comprender mejor para <br class="hidden sm:inline" />
+              <span class="text-luhmann-roja">decidir mejor.</span>
+            </h2>
+          </div>
+        </div>
+
+        <!-- Cuadros superpuestos -->
+        <div
+          aria-hidden="true"
+          class="relative hidden h-14 w-14 shrink-0 md:block md:self-auto"
+        >
+          <div
+            class="absolute top-0 right-0 h-8 w-8 rounded-sm bg-slate-950"
+          ></div>
+
+          <div
+            class="absolute bottom-0 left-0 h-8 w-8 rounded-sm bg-luhmann-roja"
+          ></div>
+        </div>
+      </div>
+
+      <!-- =====================================================
+          CUERPO PRINCIPAL
+          ===================================================== -->
+      <div
+        class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16"
+      >
+        <!-- =================================================
+            COLUMNA IZQUIERDA
+            ================================================= -->
+        <div class="flex flex-col gap-10 lg:col-span-5">
+          <!-- Fotografía principal -->
+          <div class="overflow-hidden rounded-2xl bg-slate-100 shadow-sm">
+            <img
+              src="{{ url_for('static', filename='images/sanchez_reunion.jpg') }}"
+              alt="Equipo de Luhmann Analytics analizando datos"
+              class="h-full max-h-[460px] w-full object-cover contrast-110 grayscale transition-transform duration-500 hover:scale-105 md:max-h-[520px]"
+            />
+          </div>
+
+          <!-- =============================================
+              INDICADORES DE VALOR
+              ============================================= -->
+          <div class="grid grid-cols-3 divide-x divide-slate-200">
+            <!-- Indicador 1 -->
+            <div class="flex flex-col items-center px-2 text-center">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 48 48"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="mb-3 h-8 w-8 text-luhmann-roja"
+                aria-hidden="true"
+              >
+                <circle cx="24" cy="24" r="16"></circle>
+                <circle cx="24" cy="24" r="9"></circle>
+                <circle cx="24" cy="24" r="2.5" fill="currentColor"></circle>
+                <path d="M31 17l9-9M34 8h6v6"></path>
+                <path d="M24 8V4M8 24H4"></path>
+              </svg>
+
+              <p
+                class="text-xs leading-snug font-semibold text-slate-900 md:text-sm"
+              >
+                Rigor técnico
+              </p>
+
+              <p
+                class="mt-1 text-[11px] leading-relaxed text-slate-500 md:text-xs"
+              >
+                en cada análisis
+              </p>
+            </div>
+
+            <!-- Indicador 2 -->
+            <div class="flex flex-col items-center px-2 text-center">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 48 48"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="mb-3 h-8 w-8 text-luhmann-roja"
+                aria-hidden="true"
+              >
+                <circle cx="24" cy="13" r="6"></circle>
+                <path d="M12 37v-4a9 9 0 0 1 9-9h6a9 9 0 0 1 9 9v4"></path>
+                <circle cx="10" cy="23" r="4"></circle>
+                <circle cx="38" cy="23" r="4"></circle>
+                <path d="M4 37v-2a6 6 0 0 1 6-6M44 37v-2a6 6 0 0 0-6-6"></path>
+              </svg>
+
+              <p
+                class="text-xs leading-snug font-semibold text-slate-900 md:text-sm"
+              >
+                Compromiso
+              </p>
+
+              <p
+                class="mt-1 text-[11px] leading-relaxed text-slate-500 md:text-xs"
+              >
+                con nuestros clientes
+              </p>
+            </div>
+
+            <!-- Indicador 3 -->
+            <div class="flex flex-col items-center px-2 text-center">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 48 48"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="mb-3 h-8 w-8 text-luhmann-roja"
+                aria-hidden="true"
+              >
+                <path
+                  d="M6 40h36M10 36V25h8v11M20 36V17h8v19M30 36V8h8v28"
+                ></path>
+                <path d="M7 19l10-8 8 3 12-10"></path>
+                <path d="M31 4h6v6"></path>
+              </svg>
+
+              <p
+                class="text-xs leading-snug font-semibold text-slate-900 md:text-sm"
+              >
+                Datos que generan
+              </p>
+
+              <p
+                class="mt-1 text-[11px] leading-relaxed text-slate-500 md:text-xs"
+              >
+                decisiones
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================
+            COLUMNA DERECHA
+            ================================================= -->
+        <div class="flex flex-col justify-between space-y-10 lg:col-span-7">
+          <!-- Párrafos explicativos -->
+          <div
+            class="max-w-xl space-y-4 text-sm leading-relaxed text-slate-600 md:text-base"
+          >
+            <p>
+              <strong class="font-semibold text-slate-900">
+                Luhmann Analytics
+              </strong>
+              es una consultora especializada en estudios de mercado y análisis
+              de datos. Investigamos, analizamos e interpretamos información
+              para convertirla en conocimiento útil y estratégico para
+              organizaciones y negocios.
+            </p>
+
+            <p class="text-slate-500">
+              Combinamos investigación empírica, métodos cuantitativos y
+              análisis territorial para comprender mercados, identificar
+              oportunidades clave y reducir la incertidumbre que acompaña a cada
+              decisión.
+            </p>
+          </div>
+
+          <!-- Imagen secundaria -->
+          <div
+            class="w-full overflow-hidden rounded-2xl bg-slate-100 shadow-sm"
+          >
+            <img
+              src="{{ url_for('static', filename='images/sanchez_reunion_grupal.jpg') }}"
+              alt="Visualización de datos e investigación"
+              class="h-72 w-full object-cover object-[center_30%] contrast-110 grayscale transition-transform duration-500 hover:scale-105"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+        ONDAS DE CONTORNO: ESQUINA INFERIOR DERECHA
+        ===================================================== -->
+    <svg
+      aria-hidden="true"
+      class="pointer-events-none absolute right-0 bottom-0 z-0 h-[270px] w-[520px] max-w-[75%] text-[#cbdcf4] opacity-80 md:h-[340px] md:w-[650px]"
+      viewBox="0 0 650 340"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="none"
+    >
+      <path
+        d="M650 35C555 45 535 125 430 150C325 175 270 125 170 180C85 227 45 285 0 340"
+        stroke="currentColor"
+        stroke-width="1.2"
+      />
+      <path
+        d="M650 49C555 59 535 139 430 164C325 189 270 139 170 194C85 241 45 299 0 354"
+        stroke="currentColor"
+        stroke-width="1.2"
+      />
+      <path
+        d="M650 63C555 73 535 153 430 178C325 203 270 153 170 208C85 255 45 313 0 368"
+        stroke="currentColor"
+        stroke-width="1.2"
+      />
+      <path
+        d="M650 77C555 87 535 167 430 192C325 217 270 167 170 222C85 269 45 327 0 382"
+        stroke="currentColor"
+        stroke-width="1.2"
+      />
+      <path
+        d="M650 91C555 101 535 181 430 206C325 231 270 181 170 236C85 283 45 341 0 396"
+        stroke="currentColor"
+        stroke-width="1.2"
+      />
+      <path
+        d="M650 105C555 115 535 195 430 220C325 245 270 195 170 250C85 297 45 355 0 410"
+        stroke="currentColor"
+        stroke-width="1.2"
+      />
+      <path
+        d="M650 119C555 129 535 209 430 234C325 259 270 209 170 264C85 311 45 369 0 424"
+        stroke="currentColor"
+        stroke-width="1.2"
+      />
+      <path
+        d="M650 133C555 143 535 223 430 248C325 273 270 223 170 278C85 325 45 383 0 438"
+        stroke="currentColor"
+        stroke-width="1.2"
+      />
+      <path
+        d="M650 147C555 157 535 237 430 262C325 287 270 237 170 292C85 339 45 397 0 452"
+        stroke="currentColor"
+        stroke-width="1.2"
+      />
+      <path
+        d="M650 161C555 171 535 251 430 276C325 301 270 251 170 306C85 353 45 411 0 466"
+        stroke="currentColor"
+        stroke-width="1.2"
+      />
+      <path
+        d="M650 175C555 185 535 265 430 290C325 315 270 265 170 320C85 367 45 425 0 480"
+        stroke="currentColor"
+        stroke-width="1.2"
+      />
+      <path
+        d="M650 189C555 199 535 279 430 304C325 329 270 279 170 334C85 381 45 439 0 494"
+        stroke="currentColor"
+        stroke-width="1.2"
+      />
+    </svg>
+  </section>
+{% endblock about %}

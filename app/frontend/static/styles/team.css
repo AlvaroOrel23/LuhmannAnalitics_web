@@ -1,0 +1,307 @@
+/* =========================================================
+   NUESTRO EQUIPO — ACORDEÓN
+   ========================================================= */
+
+.team-accordion {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+
+  width: 100%;
+  height: 560px;
+
+  overflow: hidden;
+}
+
+/* =========================================================
+   MIEMBRO DEL EQUIPO
+   ========================================================= */
+
+.team-member {
+  position: relative;
+
+  flex: 0 0 82px;
+  min-width: 82px;
+
+  height: 100%;
+
+  cursor: pointer;
+
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+
+  transition:
+    flex-basis 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    min-width 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Estado normal */
+
+.team-accordion:hover .team-member {
+  flex-basis: 82px;
+  min-width: 82px;
+}
+
+/* Elemento expandido */
+
+.team-accordion .team-member:hover {
+  flex-basis: 430px;
+  min-width: 430px;
+}
+
+/* =========================================================
+   IMAGEN
+   ========================================================= */
+
+.team-member-image {
+  filter: grayscale(100%);
+
+  transform: scale(1);
+
+  transition:
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 500ms ease;
+}
+
+.team-member:hover .team-member-image {
+  filter: grayscale(0%);
+
+  transform: scale(1.04);
+}
+
+/* =========================================================
+   OVERLAY
+   ========================================================= */
+
+.team-member-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.05) 0%,
+    rgba(0, 0, 0, 0.05) 45%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+
+  opacity: 0.7;
+
+  transition: opacity 500ms ease;
+}
+
+.team-member:hover .team-member-overlay {
+  opacity: 1;
+}
+
+/* =========================================================
+   INFORMACIÓN
+   ========================================================= */
+
+.team-member-info {
+  height: 30%;
+  min-height: 145px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  padding: 0 24px 24px;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.98) 0%,
+    rgba(0, 0, 0, 0.82) 45%,
+    rgba(0, 0, 0, 0) 100%
+  );
+
+  opacity: 0;
+
+  transform: translateY(25px);
+
+  pointer-events: none;
+
+  transition:
+    opacity 400ms ease,
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.team-member:hover .team-member-info {
+  opacity: 1;
+
+  transform: translateY(0);
+
+  transition-delay: 180ms;
+}
+
+/* =========================================================
+   ETIQUETA
+   ========================================================= */
+
+.team-member-tag {
+  display: inline-flex;
+  align-items: center;
+
+  width: fit-content;
+
+  margin-bottom: 9px;
+  padding: 5px 10px;
+
+  border-radius: 999px;
+
+  background: #7b0003;
+  color: white;
+
+  font-size: 9px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   CARGO
+   ========================================================= */
+
+.team-member-role {
+  margin: 0;
+
+  color: #ff4d52;
+
+  font-size: 10px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   NOMBRE
+   ========================================================= */
+
+.team-member-name {
+  margin: 4px 0 0;
+
+  color: white;
+
+  font-size: 24px;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   DESCRIPCIÓN
+   ========================================================= */
+
+.team-member-description {
+  max-width: 420px;
+
+  margin: 8px 0 0;
+
+  color: #e2e8f0;
+
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* =========================================================
+   LÍNEA SUPERIOR
+   ========================================================= */
+
+.team-member-line {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+
+  z-index: 10;
+
+  height: 4px;
+
+  background: #7b0003;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  .team-accordion {
+    height: 500px;
+  }
+
+  .team-member {
+    flex-basis: 55px;
+    min-width: 55px;
+  }
+
+  .team-accordion:hover .team-member {
+    flex-basis: 55px;
+    min-width: 55px;
+  }
+
+  .team-accordion .team-member:hover {
+    flex-basis: 260px;
+    min-width: 260px;
+  }
+
+  .team-member-info {
+    min-height: 130px;
+    padding: 0 16px 18px;
+  }
+
+  .team-member-name {
+    font-size: 19px;
+  }
+
+  .team-member-description {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+}
+
+/* =========================================================
+   MÓVIL
+   ========================================================= */
+
+@media (max-width: 640px) {
+  .team-accordion {
+    height: 430px;
+  }
+
+  .team-member {
+    flex-basis: 42px;
+    min-width: 42px;
+  }
+
+  .team-accordion:hover .team-member {
+    flex-basis: 42px;
+    min-width: 42px;
+  }
+
+  .team-accordion .team-member:hover {
+    flex-basis: 230px;
+    min-width: 230px;
+  }
+
+  .team-member-info {
+    height: 30%;
+    min-height: 120px;
+    padding: 0 14px 14px;
+  }
+
+  .team-member-tag {
+    font-size: 7px;
+    padding: 4px 8px;
+  }
+
+  .team-member-role {
+    font-size: 8px;
+  }
+
+  .team-member-name {
+    font-size: 17px;
+  }
+
+  .team-member-description {
+    font-size: 9px;
+  }
+}

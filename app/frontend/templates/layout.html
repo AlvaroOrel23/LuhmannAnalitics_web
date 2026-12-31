@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Luhmann Analytics{% endblock %}</title>
+
+    <!-- Tailwind CSS compilado (styles.css) -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles/styles.css') }}"
+    />
+
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+
+    {% block head %}{% endblock %}
+  </head>
+
+  <body class="m-0 bg-white antialiased">
+    <!-- Inclusión del Navbar -->
+    {% include 'componentes/_navbar.html' %}
+
+    <!-- Contenido -->
+    <main id="contenedor-dinamico">{% block content %}{% endblock %}</main>
+
+    <!-- Inclusión del Footer -->
+    {% include 'componentes/_footer.html' %}
+
+    <!-- Scripts JavaScript -->
+    <script src="{{ url_for('static', filename='hooks/navbar.js') }}"></script>
+    <script src="{{ url_for('static', filename='hooks/scroll-animation.js') }}"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

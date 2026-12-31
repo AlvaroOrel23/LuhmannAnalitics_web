@@ -1,0 +1,16 @@
+{% extends "layout.html" %} {% block title %}Luhmann Analytics{% endblock %}
+{% block head %}
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='styles/team.css') }}"
+  />
+{% endblock %}{% block content %}
+  {% include "componentes/_hero.html" %}{% include "componentes/_about.html" %}
+  {% include "componentes/_service.html" %}
+  {% include "componentes/_team.html" %}
+  {% include "componentes/_blog.html" %}
+  {% include "componentes/_contact.html" %}
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='hooks/slide.js') }}"></script>
+{% endblock %}

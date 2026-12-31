@@ -1,0 +1,90 @@
+<!-- componentes/_publications_sidebar.html -->
+
+<!-- 1. Macro estructural para los contenedores de sección -->
+{% macro sidebar_section(title) %}
+  <section
+    class="animate-on-scroll translate-y-5 opacity-0 transition-all duration-700 ease-out"
+  >
+    <h3
+      class="font-title mb-4 border-b border-gray-200 pb-3 text-sm font-bold text-gray-800"
+    >
+      {{ title }}
+    </h3>
+    <!-- caller() inyecta el contenido que pongamos dentro de la llamada a la macro -->
+    {{ caller() }}
+  </section>
+{% endmacro %}
+
+<!-- 2. Simulación de datos (Esto luego vendrá de tu backend en Flask) -->
+{%
+  set categorias = [
+    ('Investigación', 12),
+    ('Datos', 8),
+    ('Política', 7),
+    ('Sociedad', 9)
+  ]
+%}
+
+{%
+  set recientes = [
+    ('Datos y decisiones públicas', '07 Oct, 2026'),
+    ('Cómo investigar mejor', '02 Oct, 2026'),
+    ('El valor estratégico de los datos', '28 Sep, 2026')
+  ]
+%}
+
+<!-- 3. Sidebar Optimizado -->
+<aside class="space-y-10 lg:border-l lg:border-gray-100 lg:pl-8">
+  {% call sidebar_section('Sobre nosotros') %}
+    <p class="text-xs leading-5 text-gray-500">
+      Investigación y análisis para comprender mejor los problemas que enfrentan
+      organizaciones, instituciones y comunidades.
+    </p>
+  {% endcall %}
+
+  {% call sidebar_section('Síguenos') %}
+    <div class="flex gap-2">
+      <a
+        href="#"
+        aria-label="LinkedIn"
+        class="flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 text-xs text-gray-500 transition hover:border-luhmann-azul hover:text-luhmann-azul"
+        >in</a
+      >
+      <a
+        href="#"
+        aria-label="Instagram"
+        class="flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 text-xs text-gray-500 transition hover:border-luhmann-azul hover:text-luhmann-azul"
+        >ig</a
+      >
+    </div>
+  {% endcall %}
+
+  {% call sidebar_section('Categorías') %}
+    <ul class="space-y-2 text-xs">
+      {% for nombre, cantidad in categorias %}
+        <li>
+          <a
+            href="#"
+            class="flex justify-between transition hover:text-luhmann-azul"
+            >{{ nombre }}<span class="text-gray-300">{{ cantidad }}</span></a
+          >
+        </li>
+      {% endfor %}
+    </ul>
+  {% endcall %}
+
+  {% call sidebar_section('Publicaciones recientes') %}
+    <div class="space-y-4">
+      {% for titulo, fecha in recientes %}
+        <a href="#" class="group block">
+          <p
+            class="text-xs leading-4 font-medium text-gray-600 transition group-hover:text-luhmann-azul"
+          >
+            {{ titulo }}
+          </p>
+          <span class="text-[9px] text-gray-400">{{ fecha }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% endcall %}
+</aside>

@@ -1,0 +1,29 @@
+{% macro team_member( index,image, name, role, description, tag=None ) %}
+  <article class="team-member relative h-full min-w-0 overflow-hidden">
+    <!-- Línea superior -->
+    <div class="team-member-line"></div>
+
+    <!-- Fotografía -->
+    <img
+      src="{{ url_for('static', filename=image) }}"
+      alt="{{ name }}"
+      class="team-member-image absolute inset-0 h-full w-full object-cover grayscale"
+    />
+
+    <!-- Overlay -->
+    <div class="team-member-overlay absolute inset-0"></div>
+
+    <!-- Información -->
+    <div class="team-member-info absolute bottom-0 {% if index == 0 %}max-sm:left-4 {% else %} left-0 {% endif %}">
+      {% if tag %}
+        <span class="team-member-tag"> {{ tag }} </span>
+      {% endif %}
+
+      <p class="team-member-role">{{ role }}</p>
+
+      <h3 class="team-member-name">{{ name }}</h3>
+
+      <p class="team-member-description">{{ description }}</p>
+    </div>
+  </article>
+{% endmacro %}

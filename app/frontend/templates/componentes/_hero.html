@@ -1,0 +1,192 @@
+{% block hero %}
+  <section class="relative isolate overflow-hidden bg-white">
+    <div
+      class="mx-auto max-w-7xl [clip-path:polygon(0%_0%,100%_0%,100%_95%,70%_100%,0%_95%)] sm:[clip-path:polygon(0%_0%,100%_0%,100%_90%,70%_100%,0%_90%)]"
+    >
+      <div
+        class="relative flex min-h-130 flex-col items-center overflow-visible bg-luhmann-azul pb-16 sm:min-h-140 sm:flex-row lg:min-h-147.5"
+      >
+        <!-- Decoración de fondo -->
+        <div
+          class="pointer-events-none absolute -top-28 -left-28 h-72 w-72 rounded-full border-35 border-white/4"
+        ></div>
+
+        <div
+          class="pointer-events-none absolute -bottom-45 left-1/3 h-96 w-96 rounded-full border border-white/6"
+        ></div>
+
+        <!-- Contenido principal -->
+        <div
+          class="relative z-10 w-full px-4 py-8 sm:px-12 sm:py-12 lg:w-[64%] lg:px-16 lg:py-16 xl:px-20"
+        >
+          <div class="mb-5 flex items-center gap-3 sm:mb-7">
+            <span class="h-2 w-2 rounded-full bg-[#7B0003]"></span>
+            <p
+              class="text-[11px] font-semibold tracking-[0.24em] text-white/65 uppercase sm:text-xs"
+            >
+              Luhmann Analytics
+            </p>
+          </div>
+
+          <h1
+            class="max-w-2xl font-serif text-3xl leading-[1.12] font-bold tracking-tight text-white sm:text-5xl sm:leading-[1.08] lg:text-6xl xl:text-[4.25rem]"
+          >
+            Decisiones más
+            <span class="block text-[#DBDBDB]">inteligentes.</span>
+            Estrategias con
+            <span class="block text-[#c5a6a8]">evidencia.</span>
+          </h1>
+
+          <p
+            class="mt-5 max-w-lg text-xs leading-6 text-white/70 sm:mt-7 sm:text-base sm:leading-7"
+          >
+            Transformamos datos, investigación y conocimiento del entorno en
+            estrategias que ayudan a organizaciones a comprender su realidad,
+            anticiparse a los desafíos y tomar mejores decisiones.
+          </p>
+
+          <!-- Botones -->
+          <div
+            class="mt-7 flex w-full flex-col items-stretch gap-5 sm:mt-9 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
+          >
+            <a
+              href="#contacto"
+              class="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-luhmann-azul transition hover:bg-[#DBDBDB] active:scale-95 sm:w-auto"
+            >
+              Hablemos
+              <svg
+                class="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  d="M5 12h14m-6-6 6 6-6 6"
+                />
+              </svg>
+            </a>
+
+            <a
+              href="#servicios"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white p-3 text-sm font-medium text-white transition hover:bg-white/20 active:scale-95 sm:w-auto md:border-none"
+            >
+              Conoce nuestros servicios
+              <svg
+                class="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  d="M5 12h14m-6-6 6 6-6 6"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Imagen vertical superpuesta — con efecto collage sutil -->
+        <div
+          class="relative z-20 mx-4 mb-8 h-75 w-[calc(100%-2rem)] sm:mx-12 sm:h-110 sm:w-auto lg:absolute lg:right-8 lg:mx-0 lg:mb-0 lg:h-147.5 lg:w-[40%] xl:right-12 xl:w-[37%]"
+        >
+          <!-- Capa trasera: "recorte" desaturado, ligeramente rotado, asomando detrás -->
+          <div
+            class="pointer-events-none absolute inset-0 -z-10 scale-[1.03] -rotate-3 overflow-hidden rounded-2xl opacity-70 lg:rounded-3xl"
+          >
+            <img
+              src="/static/images/entrevista_cualitativa.png"
+              alt=""
+              class="collage-back h-full w-full object-cover"
+              aria-hidden="true"
+            />
+            <div class="absolute inset-0 bg-luhmann-azul/50"></div>
+          </div>
+
+          <!-- Recorte principal: leve rotación + marco blanco tipo collage -->
+          <div
+            class="group relative h-full w-full rotate-1 cursor-pointer overflow-hidden rounded-2xl bg-white p-1.5 shadow-2xl transition-all duration-500 lg:rounded-3xl lg:p-2"
+          >
+            <div
+              class="relative h-full w-full overflow-hidden rounded-xl lg:rounded-2xl"
+            >
+              <img
+                src="/static/images/entrevista_cualitativa.png"
+                alt="Profesional analizando información para la toma de decisiones"
+                class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                loading="eager"
+              />
+
+              <!-- Grano sutil sobre la foto principal -->
+              <div
+                class="collage-grain pointer-events-none absolute inset-0"
+              ></div>
+
+              <!-- Capa de contraste -->
+              <div
+                class="absolute inset-0 bg-linear-to-t from-[#061C6D]/40 via-transparent to-transparent"
+              ></div>
+
+              <!-- Líneas curvas decorativas -->
+              <svg
+                class="pointer-events-none absolute inset-0 h-full w-full"
+                viewBox="0 0 400 600"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M-40 380 C80 250 115 450 220 340 S360 270 440 180"
+                  stroke="white"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  opacity="0.95"
+                />
+                <path
+                  d="M-40 415 C80 285 115 485 220 375 S360 305 440 215"
+                  stroke="white"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  opacity="0.85"
+                />
+                <path
+                  d="M-40 450 C80 320 115 520 220 410 S360 340 440 250"
+                  stroke="white"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  opacity="0.75"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Acento tipo "cinta" de collage, esquina superior -->
+          <div
+            class="pointer-events-none absolute -top-2 left-6 z-30 h-5 w-14 -rotate-6 rounded-sm bg-[#DBDBDB]/70 shadow-sm lg:left-10"
+          ></div>
+
+          <!-- Etiqueta sobre la imagen -->
+          <div
+            class="absolute bottom-4 left-4 z-30 rounded-lg border border-white/20 bg-luhmann-azul/80 px-3 py-2 backdrop-blur-md sm:bottom-5 sm:left-5 sm:px-4 sm:py-3"
+          >
+            <p
+              class="text-[9px] font-semibold tracking-widest text-white/60 uppercase sm:text-[10px]"
+            >
+              Nuestro enfoque
+            </p>
+            <p class="mt-0.5 text-xs font-medium text-white sm:mt-1 sm:text-sm">
+              Evidencia para decidir
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock hero %}

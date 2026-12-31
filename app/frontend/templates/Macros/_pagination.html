@@ -1,0 +1,43 @@
+<!-- Macros/_pagination.html -->
+{% macro pagination_bar() %}
+  <nav
+    class="animate-on-scroll mt-12 flex items-center justify-center gap-2"
+    aria-label="Paginación"
+  >
+    <!-- Botón Anterior -->
+    <button
+      type="button"
+      class="flex h-8 w-8 items-center justify-center border border-gray-200 text-xs text-gray-400 transition hover:border-luhmann-azul hover:text-luhmann-azul"
+    >
+      ←
+    </button>
+
+    <!-- Números de página -->
+    <button
+      type="button"
+      class="flex h-8 w-8 items-center justify-center bg-luhmann-azul text-xs font-semibold text-white"
+    >
+      1
+    </button>
+    <button
+      type="button"
+      class="flex h-8 w-8 items-center justify-center border border-gray-200 text-xs transition hover:border-luhmann-azul hover:text-luhmann-azul"
+    >
+      2
+    </button>
+    <button
+      type="button"
+      class="flex h-8 w-8 items-center justify-center border border-gray-200 text-xs transition hover:border-luhmann-azul hover:text-luhmann-azul"
+    >
+      3
+    </button>
+
+    <!-- Botón Siguiente -->
+    <button
+      type="button"
+      class="flex h-8 w-8 items-center justify-center border border-gray-200 text-xs text-gray-400 transition hover:border-luhmann-azul hover:text-luhmann-azul"
+    >
+      →
+    </button>
+  </nav>
+{% endmacro %}

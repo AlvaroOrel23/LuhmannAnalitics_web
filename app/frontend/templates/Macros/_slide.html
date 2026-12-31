@@ -1,0 +1,58 @@
+{% macro slide_publicacion(index, is_active, img_path, categoria, titulo, descripcion, enlace="#") %}
+  <article
+    class="publication-slide {% if is_active %}
+      opacity-100
+    {% else %}
+      pointer-events-none opacity-0
+    {% endif %} absolute inset-0 transition-opacity duration-700"
+    data-slide="{{ index }}"
+  >
+    <img
+      {% if img_path and (img_path.startswith('http://') or img_path.startswith('https://')) %}
+        src="{{ img_path }}"
+      {% else %}
+        src="{{ url_for('static', filename=img_path) }}"
+      {% endif %}
+      alt="{{ titulo }}"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+
+    <div
+      class="absolute inset-0 bg-linear-to-r from-slate-950 via-slate-950/80 to-slate-950/20"
+    ></div>
+
+    <div
+      class="relative mx-auto flex min-h-162.5 max-w-7xl items-end px-6 pt-48 pb-28 md:min-h-180 md:px-10 md:pb-32 lg:px-16"
+    >
+      <div class="max-w-2xl">
+        <p
+          class="mb-4 text-xs font-bold tracking-[0.18em] text-red-300 uppercase"
+        >
+          {{ categoria }}
+        </p>
+
+        <h3
+          class="font-display text-4xl leading-tight font-bold tracking-tight text-white md:text-5xl lg:text-6xl"
+          style="display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;"
+        >
+          {{ titulo }}
+        </h3>
+
+        <p
+          class="mt-6 max-w-xl text-base leading-relaxed text-slate-200 md:text-lg"
+          style="display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;"
+        >
+          {{ descripcion }}
+        </p>
+
+        <a
+          href="{{ enlace }}"
+          class="mt-8 inline-flex items-center rounded-md bg-luhmann-roja px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-red-800 hover:shadow-lg"
+        >
+          Leer publicación
+          <span class="ml-3 text-lg">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </article>
+{% endmacro %}

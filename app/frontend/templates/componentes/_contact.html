@@ -1,0 +1,142 @@
+{% block cotizacion %}
+  <!-- ============ SOLICITAR COTIZACIÓN ============ -->
+  <section class="relative w-full overflow-hidden bg-white py-10 md:py-12">
+    <div class="mx-auto max-w-7xl px-6 md:px-10">
+      <!-- CONTENEDOR PRINCIPAL -->
+      <div class="relative border-t border-slate-200 py-12 md:py-16">
+        <!-- Marco abierto -->
+        <span
+          aria-hidden="true"
+          class="absolute top-0 left-0 h-14 w-px bg-luhmann-roja"
+        ></span>
+
+        <span
+          aria-hidden="true"
+          class="absolute top-0 left-0 h-px w-14 bg-luhmann-roja"
+        ></span>
+
+        <!-- Detalles geométricos de fondo -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full border border-luhmann-azul/5 md:h-96 md:w-96"
+        ></div>
+
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute right-10 bottom-20 hidden h-24 w-24 border border-[#7B0003]/8 md:block"
+        ></div>
+
+        <!-- =====================================================
+             TEXTO + CTA
+        ====================================================== -->
+
+        <div
+          class="relative grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16"
+        >
+          <!-- TEXTO -->
+          <div class="max-w-3xl lg:col-span-8">
+            <div class="mb-6 flex items-center gap-4">
+              <span class="h-px w-12 bg-luhmann-roja"></span>
+
+              <p
+                class="text-[10px] font-bold tracking-[0.28em] text-luhmann-roja uppercase"
+              >
+                Hablemos de tu proyecto
+              </p>
+            </div>
+
+            <h2
+              class="font-display text-4xl leading-[1.08] font-semibold tracking-[-0.045em] text-slate-950 md:text-5xl lg:text-6xl"
+            >
+              Cuéntanos qué necesitas conocer.
+              <span class="block text-luhmann-azul">
+                Diseñemos juntos una propuesta para tu proyecto.
+              </span>
+            </h2>
+            <!-- Línea editorial -->
+            <div class="mt-8 flex items-center gap-3"></div>
+          </div>
+
+          <!-- =====================================================
+               CTA INTERACTIVO
+          ====================================================== -->
+
+          <div class="relative lg:col-span-4 lg:justify-self-end">
+            <!-- AQUÍ SE CAMBIÓ EL href="#" POR href="/contacto" -->
+            <a
+              href="/contacto"
+              class="group relative flex min-h-20 w-full max-w-sm cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-white/20 bg-luhmann-roja p-6 text-white shadow-xl ring-1 ring-black/5 transition-all duration-500 active:scale-95 active:duration-150 md:min-h-24 md:p-7 md:hover:-translate-y-1.5 md:hover:shadow-2xl md:active:translate-y-0"
+            >
+              <!-- Brillo interactivo de fondo en hover -->
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute -inset-full top-0 block -skew-x-12 bg-linear-to-r from-transparent via-white/10 to-transparent opacity-0 transition-all duration-700 group-hover:inset-0 group-hover:opacity-100"
+              ></span>
+
+              <!-- Círculos decorativos originales -->
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute -top-10 -right-10 h-36 w-36 rounded-full border border-white/15 transition-transform duration-700 group-hover:scale-125"
+              ></span>
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute top-6 right-6 h-2.5 w-2.5 bg-white/25 transition-transform duration-500 group-hover:rotate-45"
+              ></span>
+
+              <!-- Mensaje y llamada a la acción clara -->
+              <div class="relative z-10">
+                <p
+                  class="mb-2 text-xs font-medium tracking-wider text-white/70 uppercase"
+                >
+                  ¿Tienes un proyecto?
+                </p>
+
+                <div class="flex items-center justify-between gap-4">
+                  <div class="flex flex-col">
+                    <span class="text-xl font-bold tracking-tight md:text-2xl">
+                      Solicitar cotización
+                    </span>
+                    <p class="mt-1 text-sm font-medium text-white/90">
+                      Cuéntanos tus necesidades y te respondemos pronto
+                    </p>
+                  </div>
+                  <!-- Botón circular explícito dentro de la tarjeta -->
+                  <span
+                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-luhmann-roja shadow-md transition-all duration-300 group-hover:scale-110 group-hover:bg-white group-hover:shadow-lg"
+                    aria-hidden="true"
+                  >
+                    <svg
+                      class="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M14 5l7 7m0 0l-7 7m7-7H3"
+                      />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             LÍNEA INFERIOR
+        ====================================================== -->
+
+        <div
+          class="relative mt-12 flex flex-col gap-4 border-t border-slate-100 pt-5 md:flex-row md:items-center md:justify-between"
+        >
+          <p class="text-[10px] tracking-[0.08em] text-slate-400 md:text-xs">
+            Estudios de mercado · Análisis de datos · Investigación
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock cotizacion %}

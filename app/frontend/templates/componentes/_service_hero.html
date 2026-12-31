@@ -1,0 +1,170 @@
+<section class="relative overflow-hidden bg-white text-white">
+  <!-- El contenedor principal de fondo con el degradado rojo sutil (superior izquierda) -->
+  <div
+    class="relative mx-auto max-w-7xl overflow-hidden bg-luhmann-azul [clip-path:polygon(0%_0%,110%_0%,100%_90%,70%_100%,0%_90%)]"
+  >
+    <!-- Degradado rojo sutil de fondo (superior izquierda) -->
+    <div
+      class="pointer-events-none absolute -top-10 -left-10 h-72 w-72 rounded-full bg-luhmann-roja/20"
+    ></div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div
+      class="relative mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:px-12 lg:py-18 lg:pb-25"
+    >
+      <div
+        class="flex flex-col items-start justify-between gap-14 md:flex-row lg:gap-20"
+      >
+        <!-- =================================================
+             COLUMNA IZQUIERDA — TEXTO Y CARACTERÍSTICAS
+             ================================================= -->
+
+        <div class="relative z-10 w-full max-w-3xl lg:w-[50%]">
+          <!-- Identificador de sección -->
+          <div class="mb-6 flex items-center gap-3">
+            <p
+              class="font-sans-custom text-xs font-semibold tracking-[0.28em] text-white/90"
+            >
+              SERVICIOS
+            </p>
+            <span class="h-px w-20 bg-white/50"></span>
+          </div>
+
+          <!-- Título principal -->
+          <h1
+            class="font-serif-custom text-4xl leading-tight sm:text-5xl lg:text-6xl"
+          >
+            Conocemos los datos,
+            <span
+              class="font-script text-5xl font-medium text-sky-200 sm:text-6xl lg:text-7xl"
+            >
+              comprendemos a
+            </span>
+            las personas.
+          </h1>
+
+          <!-- Descripción -->
+          <p
+            class="font-sans-custom mt-8 max-w-xl text-sm leading-7 text-white/75 sm:text-base"
+          >
+            Somos un equipo interdisciplinario que combina análisis de datos,
+            investigación social y conocimiento territorial para transformar
+            información compleja en decisiones estratégicas.
+          </p>
+
+          <!-- Fila de Botón e Iconos -->
+          <div
+            class="mt-12 flex flex-col items-start gap-10 sm:flex-row sm:items-center"
+          >
+            <!-- Fila de Iconos de Características -->
+            <div class="flex items-center gap-6 border-l border-white/20 pl-6">
+              <!-- Icono 1: Análisis de datos -->
+              <div
+                class="flex flex-col items-center gap-2 text-center text-[10px] text-white/90"
+              >
+                <svg
+                  class="h-6 w-6 text-luhmann-roja"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path>
+                  <path d="M12 6v6l4 2"></path>
+                </svg>
+                <span>Análisis<br />de datos</span>
+              </div>
+              <!-- Icono 2: Investigación social -->
+              <div
+                class="flex flex-col items-center gap-2 text-center text-[10px] text-white/90"
+              >
+                <svg
+                  class="h-6 w-6 text-luhmann-roja"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="8.5" cy="7" r="4"></circle>
+                  <path d="M20 8v6"></path>
+                  <path d="M23 11h-6"></path>
+                </svg>
+                <span>Investigación<br />social</span>
+              </div>
+              <!-- Icono 3: Enfoque territorial -->
+              <div
+                class="flex flex-col items-center gap-2 text-center text-[10px] text-white/90"
+              >
+                <svg
+                  class="h-6 w-6 text-luhmann-roja"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    d="M12 21s-6-4.35-6-10a6 6 0 1 1 12 0c0 5.65-6 10-6 10z"
+                  ></path>
+                  <circle cx="12" cy="11" r="3"></circle>
+                </svg>
+                <span>Enfoque<br />territorial</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================
+             COLUMNA DERECHA — IMAGEN CON CORTE DINÁMICO
+             ================================================= -->
+
+        <div class="relative mx-auto w-full max-w-2xl lg:w-[50%]">
+          <!-- Contenedor de la imagen con corte geométrico complejo -->
+          <div
+            class="group relative h-full w-full overflow-hidden rounded-3xl [clip-path:url(#luhmann-clip)]"
+          >
+            <img
+              src="{{ url_for('static', filename='images/service_hero.jpg') }}"
+              alt="Equipo profesional trabajando"
+              class="h-full w-full scale-[1.04] object-cover transition duration-700 group-hover:scale-110 sm:h-110"
+            />
+
+            <svg width="0" height="0" class="pointer-events-none absolute">
+              <defs>
+                <clipPath id="luhmann-clip" clipPathUnits="objectBoundingBox">
+                  <!-- Un rectángulo casi perfecto con esquinas suavizadas -->
+                  <path
+                    d="M 0.10 0.05
+               Q 0.10 0.00 0.15 0.00
+               L 0.95 0.00
+               Q 1.00 0.00 1.00 0.05
+               L 1.00 0.95
+               Q 1.00 1.00 0.95 1.00
+               L 0.05 1.00
+               Q 0.00 1.00 0.00 0.95
+               L 0.00 0.10
+               Q 0.00 0.05 0.05 0.05
+               Z"
+                  />
+                </clipPath>
+              </defs>
+            </svg>
+            <!-- Degradado sobre la imagen (menos intenso) -->
+            <div
+              class="absolute inset-0 bg-linear-to-t from-[#061C6D]/30 via-transparent to-transparent"
+            ></div>
+          </div>
+
+          <!-- Acento de esquina rojo sutil (inferior derecha) -->
+          <div
+            class="pointer-events-none absolute -right-5 -bottom-5 h-20 w-20 border-r-2 border-b-2 border-luhmann-roja/60"
+          ></div>
+          <!-- Resplandor rojo en la esquina inferior derecha -->
+          <div
+            class="pointer-events-none absolute right-0 -bottom-20 h-40 w-40 rounded-full bg-luhmann-roja/10"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

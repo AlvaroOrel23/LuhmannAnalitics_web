@@ -1,0 +1,115 @@
+{% block blog %}
+  {% from 'Macros/_slide.html' import slide_publicacion %}
+
+  <section class="relative w-full overflow-hidden bg-white py-10">
+    <div class="relative mx-auto max-w-7xl overflow-hidden bg-slate-950">
+      <!-- Encabezado -->
+      <div class="absolute top-0 right-0 left-0 z-20">
+        <div
+          class="mx-auto flex max-w-7xl items-start justify-between px-6 py-10 md:px-10 lg:px-16"
+        >
+          <div class="border-l-4 border-luhmann-roja pl-5 md:pl-6">
+            <p
+              class="font-display mb-2 text-[12px] font-semibold tracking-[0.18em] text-slate-300 uppercase"
+            >
+              Divulgación técnica
+            </p>
+            <h2
+              class="font-display text-3xl leading-tight font-bold tracking-tight text-white md:text-4xl"
+            >
+              Publicaciones
+            </h2>
+          </div>
+          <!-- ENLACE 1: Ver todas las publicaciones usando url_for apuntando a la función 'publicaciones' -->
+          <a
+            href="{{ url_for('main.publicaciones') }}"
+            class="hidden rounded-full border border-white/30 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:border-white hover:bg-white hover:text-slate-900 md:inline-flex"
+          >
+            Ver todas las publicaciones <span class="ml-2">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div
+        id="publicaciones-carousel"
+        class="relative min-h-162.5 w-full md:min-h-180"
+      >
+        <!-- ENLACE 2: Pasamos el enlace individual a la Macro -->
+        {% for pub in publicaciones %}
+          {{
+            slide_publicacion(
+              index=loop.index0,
+              is_active=loop.first,
+              img_path=pub.imagen_portada,
+              categoria=pub.categoria,
+              titulo=pub.titulo,
+              descripcion=pub.resumen,
+              enlace=url_for('main.leer_publicacion', slug=pub.slug)
+            )
+          }}
+        {% endfor %}
+
+        <!-- Controles (Sin cambios) -->
+        <div
+          class="absolute right-6 bottom-10 left-6 z-20 mx-auto flex max-w-7xl items-center justify-between md:right-10 md:left-10 lg:px-0"
+        >
+          <div class="flex items-center gap-3">
+            {% for pub in publicaciones %}
+              <button
+                class="carousel-dot {% if loop.first %}
+                  w-10 bg-white
+                {% else %}
+                  w-5 bg-white/40
+                {% endif %} h-1.5 rounded-full transition-all duration-300"
+                data-slide-to="{{ loop.index0 }}"
+                aria-label="Ir a publicación {{ loop.index }}"
+              ></button>
+            {% endfor %}
+          </div>
+          <div class="flex gap-2">
+            <button
+              id="carousel-prev"
+              class="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-xl text-white transition-all hover:border-white hover:bg-white hover:text-slate-900"
+              aria-label="Publicación anterior"
+            >
+              <svg
+                class="h-4 w-4 rotate-180"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  d="M5 12h14m-6-6 6 6-6 6"
+                />
+              </svg>
+            </button>
+            <button
+              id="carousel-next"
+              class="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-xl text-white transition-all hover:border-white hover:bg-white hover:text-slate-900"
+              aria-label="Siguiente publicación"
+            >
+              <svg
+                class="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  d="M5 12h14m-6-6 6 6-6 6"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock blog %}

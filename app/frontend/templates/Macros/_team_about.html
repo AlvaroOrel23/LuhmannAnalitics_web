@@ -1,0 +1,90 @@
+{%
+  macro team_card( nombre, cargo, imagen, alt, descripcion, color="blue",
+  grid_class="" )
+%}
+  <article
+    class="team-card group {{ grid_class }} cursor-pointer overflow-hidden rounded-3xl bg-white ring-1 ring-slate-200"
+    onclick="toggleTeamCard(this)"
+  >
+    <!-- FOTO -->
+    <div
+      class="{% if color == 'red' %}{% else %}{% endif %} relative h-75 overflow-hidden bg-luhmann-azul/80 bg-linear-to-br from-slate-800 via-slate-800 to-luhmann-azul"
+    >
+      <!-- Marco abierto -->
+      <div
+        class="{% if color == 'red' %}{% else %}{% endif %} absolute top-5 left-5 h-12 w-12 rounded-tl-xl border-t border-l border-[#7B0003]/3"
+      ></div>
+
+      <!-- Círculo decorativo -->
+      <div
+        class="{% if color == 'red' %}{% else %}{% endif %} absolute bottom-0 left-1/2 h-58.75 w-58.75 -translate-x-1/2 rounded-full bg-[#4f7ac9]/30"
+      ></div>
+
+      <!-- Fotografía -->
+      <img
+        src="{{ imagen }}"
+        alt="{{ alt }}"
+        class="absolute bottom-0 left-1/2 h-64 w-auto max-w-[85%] -translate-x-1/2 object-contain object-bottom transition-transform duration-300 hover:scale-105"
+      />
+
+      <!-- Overlay / Perfil -->
+      <div
+        class="team-overlay absolute inset-x-0 bottom-0 z-10 translate-y-full bg-white/95 p-6 backdrop-blur-sm transition-transform duration-500 ease-out"
+      >
+        <p
+          class="font-sans-custom {% if color == 'red' %}{% else %}{% endif %} mb-3 text-[10px] font-semibold tracking-[0.2em] text-luhmann-roja uppercase"
+        >
+          PERFIL PROFESIONAL
+        </p>
+
+        <p class="font-sans-custom text-sm leading-6 text-slate-600">
+          {{ descripcion }}
+        </p>
+      </div>
+    </div>
+
+    <!-- INFORMACIÓN -->
+    <div class="p-6">
+      <h3 class="font-serif-custom text-lg text-slate-900">{{ nombre }}</h3>
+
+      <p
+        class="font-sans-custom mt-1 text-xs font-semibold tracking-wide text-luhmann-azul uppercase"
+      >
+        {{ cargo }}
+      </p>
+    </div>
+  </article>
+
+  <script>
+    (function () {
+      function registrarToggle() {
+        window.toggleTeamCard = function (card) {
+          const overlay = card.querySelector(".team-overlay");
+          if (!overlay) return;
+
+          const isOpen = overlay.classList.contains("translate-y-0");
+
+          // Cerrar todas las tarjetas
+          document
+            .querySelectorAll(".team-card .team-overlay")
+            .forEach((item) => {
+              item.classList.remove("translate-y-0");
+              item.classList.add("translate-y-full");
+            });
+
+          // Abrir la tarjeta seleccionada
+          if (!isOpen) {
+            overlay.classList.remove("translate-y-full");
+            overlay.classList.add("translate-y-0");
+          }
+        };
+      }
+
+      // Se ejecuta de inmediato
+      registrarToggle();
+
+      // Se vuelve a ejecutar cada vez que HTMX cargue o vuelva a insertar este contenido
+      document.body.addEventListener("htmx:afterSettle", registrarToggle);
+    })();
+  </script>
+{% endmacro %}

@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{% block head %}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Libre+Baskerville:wght@400;700&family=Montserrat:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    .font-serif-custom {
+      font-family: "Libre Baskerville", serif;
+    }
+
+    .font-sans-custom {
+      font-family: "Montserrat", sans-serif;
+    }
+
+    .font-script {
+      font-family: "Caveat", cursive;
+    }
+  </style>
+{% endblock %}
+{% block content %}
+  {% include "componentes/_about_hero.html" %}
+  {% include "componentes/_about_philosophy.html" %}
+  {%
+    include
+    "componentes/_about_team.html"
+  %}
+  {% include "componentes/_about_purpose.html" %}
+{% endblock %}
+{% block scripts %}
+{% endblock %}

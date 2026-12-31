@@ -1,0 +1,163 @@
+{% extends 'layout.html' %}
+{% block content %}
+  <!-- =========================================================
+     HERO DEL ARTÍCULO
+========================================================== -->
+  <section
+    class="relative overflow-hidden bg-gray-50 pt-20 pb-16 lg:pt-28 lg:pb-24"
+  >
+    <div class="mx-auto max-w-6xl px-6 lg:px-10">
+      <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+        <!-- Panel Izquierdo: Contenido Textual -->
+        <div
+          class="animate-on-scroll translate-y-5 opacity-0 transition-all duration-700 ease-out"
+        >
+          <div class="mb-4 h-1 w-12 bg-luhmann-roja"></div>
+
+          <span
+            class="mb-4 block text-[10px] font-semibold tracking-[0.25em] text-luhmann-rojo uppercase"
+          >
+            {{ articulo.categoria }} ·
+            {{ articulo.fecha_creacion.strftime('%d %b, %Y') }}
+          </span>
+
+          <h1
+            class="font-title text-3xl leading-tight font-bold text-luhmann-azul md:text-4xl lg:text-5xl"
+          >
+            {{ articulo.titulo }}
+          </h1>
+
+          <p class="mt-6 text-base leading-7 text-gray-600">
+            {{ articulo.resumen }}
+          </p>
+
+          {% if articulo.autor %}
+            <div class="mt-8 flex items-center gap-3">
+              <div
+                class="flex h-10 w-10 items-center justify-center rounded-full bg-luhmann-azul font-bold text-white"
+              >
+                {{ articulo.autor[0] | upper }}
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-gray-900">Escrito por</p>
+                <p class="text-xs text-gray-500">{{ articulo.autor }}</p>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- Panel Derecho: Imagen de Portada -->
+        <div
+          class="animate-on-scroll translate-y-5 opacity-0 transition-all duration-700 ease-out lg:justify-self-end"
+        >
+          <div class="relative overflow-hidden rounded-sm shadow-xl">
+            <!-- AQUÍ APLICAMOS LA LÓGICA DE LA IMAGEN -->
+            <img
+              {% if articulo.imagen_portada %}
+                {% if articulo.imagen_portada.startswith('http://') or articulo.imagen_portada.startswith('https://') %}
+                  src="{{ articulo.imagen_portada }}"
+                {% else %}
+                  src="{{ url_for('static', filename=articulo.imagen_portada) }}"
+                {% endif %}
+              {% else %}
+                src="https://via.placeholder.com/800x600?text=Luhmann+Analytics"
+              {% endif %}
+              alt="{{ articulo.titulo }}"
+              class="h-auto w-full object-cover md:max-w-md lg:max-w-lg"
+            />
+            <div
+              class="absolute bottom-0 left-0 bg-luhmann-azul px-4 py-2 text-xs font-semibold text-white"
+            >
+              Edición Actual
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+     CUERPO DEL ARTÍCULO Y SIDEBAR
+========================================================== -->
+  <section class="bg-white">
+    <div class="mx-auto max-w-6xl px-6 py-14 lg:px-10">
+      <div class="grid grid-cols-1 gap-16 lg:grid-cols-[1fr_280px]">
+        <!-- Columna Izquierda: Contenido rico (HTML de la BD) -->
+        <main
+          class="animate-on-scroll translate-y-5 opacity-0 transition-all duration-700 ease-out"
+        >
+          <!-- 'prose' es ideal si usas @tailwindcss/typography para formatear el contenido de la BD -->
+          <div class="prose prose-blue max-w-none text-gray-600">
+            <!-- El filtro 'safe' permite que las etiquetas HTML (negritas, párrafos) de tu BD se rendericen correctamente -->
+            {{ articulo.contenido | safe }}
+          </div>
+
+          <!-- Botón de retorno -->
+          <div class="mt-12 border-t border-gray-100 pt-8">
+            <a
+              href="{{ url_for('main.publicaciones') }}"
+              class="inline-flex items-center gap-2 text-xs font-semibold text-luhmann-azul transition hover:text-luhmann-rojo"
+            >
+              ← Volver a todas las publicaciones
+            </a>
+          </div>
+        </main>
+
+        <!-- Columna Derecha: Sidebar Adaptado -->
+        <aside class="space-y-10 lg:border-l lg:border-gray-100 lg:pl-8">
+          <!-- Recomendaciones recientes -->
+          <div
+            class="animate-on-scroll translate-y-5 opacity-0 transition-all duration-700 ease-out"
+          >
+            <h3
+              class="font-title mb-5 flex items-center gap-2 text-sm font-bold text-gray-800"
+            >
+              <span class="h-2 w-2 bg-luhmann-rojo"></span> Novedades
+            </h3>
+            <ul class="space-y-5">
+              {% for rec in recientes %}
+                <li>
+                  <a
+                    href="{{ url_for('main.leer_publicacion', slug=rec.slug) }}"
+                    class="group block"
+                  >
+                    <span class="block text-[10px] text-gray-400"
+                      >{{ rec.fecha_creacion.strftime('%b %Y') }}</span
+                    >
+                    <span
+                      class="mt-1 block text-xs leading-5 font-medium text-gray-600 transition group-hover:text-luhmann-azul"
+                    >
+                      {{ rec.titulo }}
+                    </span>
+                  </a>
+                </li>
+              {% else %}
+                <p class="text-xs text-gray-400">No hay otras publicaciones.</p>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <hr class="border-gray-100" />
+
+          <!-- CTA Boletín -->
+          <div
+            class="animate-on-scroll translate-y-5 bg-gray-50 p-6 text-center opacity-0 transition-all duration-700 ease-out"
+          >
+            <h3 class="font-title text-sm font-bold text-luhmann-azul">
+              Boletín mensual
+            </h3>
+            <p class="mt-2 text-xs leading-5 text-gray-500">
+              Recibe nuestras publicaciones el primer lunes de cada mes.
+            </p>
+            <button
+              type="button"
+              class="mt-4 w-full bg-luhmann-azul px-4 py-2 text-[10px] font-semibold text-white transition hover:bg-[#051553]"
+            >
+              Suscribirme →
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+{% endblock %}

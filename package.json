@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "css": "tailwindcss -i ./app/infraestructure/static/Style/input.css -o ./app/infraestructure/static/Style/style.css --watch"
+    "css": "tailwindcss -i ./app/frontend/static/styles/input.css -o ./app/frontend/static/styles/styles.css --watch"
   },
   "keywords": [],
   "author": "",
@@ -15,7 +15,7 @@
     "@tailwindcss/cli": "^4.3.3",
     "autoprefixer": "^10.5.4",
     "postcss": "^8.5.26",
-    "prettier": "^3.9.6",
+    "prettier": "^3.9.9",
     "prettier-plugin-jinja-template": "^2.2.0",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.3"

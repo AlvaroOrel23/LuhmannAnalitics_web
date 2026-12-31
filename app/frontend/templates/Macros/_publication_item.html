@@ -1,0 +1,46 @@
+{% macro article_card(url, img_src, img_alt, category, title, publish_date, description) %}
+  <article
+    class="animate-on-scroll group mb-9 grid translate-y-5 grid-cols-1 gap-5 border-b border-gray-200 pb-9 opacity-0 transition-all duration-700 ease-out md:grid-cols-[230px_1fr]"
+  >
+    <!-- Imagen -->
+    <a href="{{ url }}" class="block self-center overflow-hidden">
+      <img
+        {% if img_src and (img_src.startswith('http://') or img_src.startswith('https://')) %}
+          src="{{ img_src }}"
+        {% else %}
+          src="{{ url_for('static', filename=img_src) }}"
+        {% endif %}
+        alt="{{ img_alt }}"
+        class="h-40 w-full object-cover transition duration-500 group-hover:scale-105 md:h-32"
+      />
+    </a>
+
+    <!-- Información -->
+    <div>
+      <span
+        class="text-[10px] font-semibold tracking-wider text-luhmann-roja uppercase"
+      >
+        {{ category }}
+      </span>
+
+      <h2
+        class="font-title mt-1 text-lg leading-snug font-bold text-gray-800 transition-colors group-hover:text-luhmann-azul"
+      >
+        <a href="{{ url }}"> {{ title }} </a>
+      </h2>
+
+      <p class="mt-1 text-[10px] text-gray-400">{{ publish_date }}</p>
+
+      <p class="mt-3 line-clamp-2 text-xs leading-5 text-gray-500">
+        {{ description }}
+      </p>
+
+      <a
+        href="{{ url }}"
+        class="mt-4 inline-block bg-luhmann-azul px-4 py-2 text-[10px] font-semibold text-white transition hover:bg-[#051553]"
+      >
+        Leer más
+      </a>
+    </div>
+  </article>
+{% endmacro %}

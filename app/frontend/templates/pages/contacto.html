@@ -1,0 +1,19 @@
+{% extends 'layout.html' %}
+{% block content %}
+  <main class="min-h-screen bg-[#f8fafc]">
+    <section class="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:px-10 lg:py-16">
+      <div
+        class="grid min-h-170 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_20px_70px_rgba(6,28,109,0.07)] lg:grid-cols-12"
+      >
+        <!-- Panel Izquierdo -->
+        {% include 'componentes/_contact_info.html' %}
+
+        <!-- Panel Derecho (Formulario) -->
+        {% include 'componentes/_contact_form.html' %}
+      </div>
+    </section>
+  </main>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='hooks/contact-form.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@source "../../templates/**/*.html";
+
+/* Tipografías */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+@theme {
+  --color-luhmann-azul: #061c6d;
+  --color-luhmann-roja: #c51f27;
+  --color-luhmann-gris: #e2e8f0;
+
+  --font-primary: "Libre Baskerville", serif;
+  --font-secondary: "Montserrat", sans-serif;
+}
+
+/* Tipografía general */
+html {
+  font-family: var(--font-secondary);
+  letter-spacing: -0.01em;
+}
+
+body {
+  margin: 0;
+  background-color: #ffffff;
+  color: var(--color-luhmann-azul);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+.font-serif {
+  font-family: var(--font-primary);
+}
+
+/* Enlaces principales del Navbar */
+.enlace-nav {
+  @apply mb-2 flex min-h-11 items-center px-4 pt-1 pb-1 text-sm font-medium text-slate-700 transition-all duration-200 hover:bg-luhmann-azul hover:text-white md:mx-2 md:min-h-10 md:rounded-xl;
+}
+
+
+
+/* Grid del Footer */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1.6fr 1fr 1fr 1.15fr;
+    column-gap: 2.5rem;
+    row-gap: 2.5rem;
+  }
+}
+
+/* Focus accesible institucional */
+:focus-visible {
+  outline: 2px solid var(--color-luhmann-roja, #9b1c23);
+  outline-offset: 3px;
+}
+
+/* Reducir animaciones cuando el usuario lo solicita */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
